@@ -1,0 +1,4379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>국시박살 난이도(상) 게임 모드 퀴즈 템플릿</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #222b45, #050814);
+      color: #f7f9fc;
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 16px;
+    }
+    .app {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(8, 10, 26, 0.96);
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #141e30, #243b55);
+    }
+    header .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header h1 span.badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffdd57;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    header p {
+      font-size: 11px;
+      color: #cbd5f5;
+      opacity: 0.9;
+    }
+    .mode-toggle {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+    .mode-toggle button {
+      border: none;
+      background: transparent;
+      color: #cbd5ff;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-width: 70px;
+      transition: 0.18s ease;
+    }
+    .mode-toggle button.active {
+      background: #ff4f6a;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 79, 106, 0.6);
+    }
+    .layout {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+    .left-pane {
+      flex: 2.2;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .right-pane {
+      flex: 1.2;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: radial-gradient(circle at top left, #111827, #020617);
+    }
+    .panel {
+      background: radial-gradient(circle at top left, #10152d, #050817);
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .panel-header h2 {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #9ca3ff;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    select,
+    button,
+    input[type="text"] {
+      font-family: inherit;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 255, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 12px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select {
+      padding-right: 26px;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #9ca3ff 50%),
+        linear-gradient(135deg, #9ca3ff 50%, transparent 50%);
+      background-position: calc(100% - 12px) 9px, calc(100% - 7px) 9px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    button {
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #ff4f6a, #ff914d);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(248, 113, 113, 0.6);
+    }
+    button.primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 22px rgba(248, 113, 113, 0.8);
+    }
+    button.secondary {
+      border-color: rgba(148, 163, 255, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+    button.secondary:hover {
+      background: rgba(30, 64, 175, 0.7);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+    #questionMeta {
+      font-size: 11px;
+      color: #9ca3ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    #questionText {
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    ul.options {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .option-item {
+      border-radius: 10px;
+      padding: 7px 9px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 255, 0.5);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .option-item.correct {
+      border-color: #4ade80;
+      background: rgba(34, 197, 94, 0.12);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+    }
+    .option-item.wrong {
+      border-color: #fb7185;
+      background: rgba(248, 113, 113, 0.12);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.4);
+    }
+    .option-label {
+      flex-shrink: 0;
+      font-weight: 600;
+      color: #c7d2fe;
+      min-width: 16px;
+    }
+    .option-text {
+      flex: 1;
+    }
+    .option-item input {
+      margin-top: 3px;
+      accent-color: #ff4f6a;
+    }
+    .answer-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    #recallInput {
+      flex: 1;
+    }
+    #feedback {
+      font-size: 12px;
+      min-height: 18px;
+    }
+    #feedback.correct {
+      color: #4ade80;
+    }
+    #feedback.wrong {
+      color: #fb7185;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .stat-card {
+      background: radial-gradient(circle at top, #020617, #020617);
+      border-radius: 10px;
+      padding: 6px 8px;
+      border: 1px solid rgba(148, 163, 255, 0.4);
+      font-size: 11px;
+    }
+    .stat-label {
+      opacity: 0.7;
+      margin-bottom: 2px;
+    }
+    .stat-value {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 255, 0.4);
+      white-space: nowrap;
+    }
+    .wrong-list {
+      max-height: 250px;
+      overflow-y: auto;
+      margin-top: 6px;
+      padding-right: 4px;
+    }
+    .wrong-item {
+      font-size: 11px;
+      padding: 6px 6px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+    }
+    .wrong-item strong {
+      color: #fecaca;
+    }
+    .mini {
+      font-size: 10px;
+      opacity: 0.7;
+    }
+    @media (max-width: 820px) {
+      .layout {
+        flex-direction: column;
+      }
+      .left-pane {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 16px;
+      }
+      .panel {
+        padding: 10px 11px;
+      }
+      #questionText {
+        font-size: 14px;
+      }
+      .option-item {
+        font-size: 12px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-group">
+        <h1>
+          국시박살 난이도(상) 문제은행
+          <span class="badge">게임 모드 템플릿</span>
+        </h1>
+        <p>문제 데이터는 직접 채워 넣는 버전</p>
+      </div>
+      <div class="mode-toggle">
+        <button id="modeQuiz" class="active">객관식 퀴즈</button>
+        <button id="modeRecall">암기 모드</button>
+      </div>
+    </header>
+    <div class="layout">
+      <div class="left-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>🎮 문제 영역</h2>
+            <span class="chip" id="categoryChip">국시박살 난이도(상)</span>
+          </div>
+          <div class="controls-row">
+            <select id="categorySelect">
+              <option value="ALL">국시박살 난이도(상) (전체)</option>
+            </select>
+            <button class="secondary" id="shuffleBtn">섞어서 다시 시작</button>
+          </div>
+          <div id="questionMeta">
+            <span id="qIndex">문제 0 / 0</span>
+            <span id="qInfo">난이도 : 국시</span>
+          </div>
+          <div id="questionText">
+            문제 데이터가 없습니다. questionBank에 문제를 추가해 주세요.
+          </div>
+          <ul class="options" id="optionsList"></ul>
+          <div class="answer-row" id="recallRow" style="display:none;">
+            <input
+              type="text"
+              id="recallInput"
+              placeholder="키워드 입력 (정답 전체 말고 핵심어만 써도 인정)"
+            />
+            <button class="secondary" id="recallCheckBtn">체크</button>
+          </div>
+          <div class="controls-row">
+            <button class="primary" id="checkBtn">정답 확인</button>
+            <button class="secondary" id="nextBtn" disabled>다음 문제</button>
+          </div>
+          <div id="feedback"></div>
+        </div>
+      </div>
+      <div class="right-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>📊 진행 상황</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">진행률</div>
+              <div class="stat-value" id="statProgress">0%</div>
+              <div class="mini" id="statCount">0 / 0문제</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">정답률</div>
+              <div class="stat-value" id="statAccuracy">0%</div>
+              <div class="mini" id="statScore">0점</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">연속 정답</div>
+              <div class="stat-value" id="statCombo">0</div>
+              <div class="mini" id="statBestCombo">최고 0연속</div>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="tag">국가고시 대비</span>
+            <span class="tag">국시박살 난이도(상) 전용</span>
+            <span class="tag">오답 자동 저장</span>
+            <span class="tag">암기모드 키워드 인식</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>📚 오답 노트</h2>
+          </div>
+          <div class="mini">틀린 문제들이 자동으로 쌓입니다. (현재는 문제 없음)</div>
+          <div class="wrong-list" id="wrongList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 국시박살 난이도(상) 전용 설정 =====
+    const DEFAULT_CATEGORY = "국시박살 난이도(상)";
+
+    // 🔹 이 배열만 편집하면 됨! (문제 추가 영역)
+    const rawQuestions = [
+
+  // ==========================
+  // 1. 관절가동술(Mobilization)
+  // ==========================
+  {
+    question: "어깨관절의 굽힘 제한을 해결하기 위한 관절가동술로 가장 적절한 것은?",
+    options: [
+      "앞쪽 활주(anterior glide)",
+      "뒤쪽 활주(posterior glide)",
+      "아래쪽 활주(inferior glide)",
+      "위쪽 활주(superior glide)",
+      "가쪽 활주(lateral distraction)"
+    ],
+    answer: 2,
+    explanation:
+      "어깨 굽힘(flexion)은 볼록한 위팔뼈가 앞·위로 굴리며 뒤쪽으로 미끄러짐이 필요하므로 posterior glide가 적절하다.",
+    keywords: ["mobilization", "어깨 굽힘", "posterior glide"]
+  },
+
+  {
+    question: "고관절의 벌림 제한 시 Kaltenborn Grade III에서 적용되는 목적은?",
+    options: [
+      "통증 감소",
+      "관절면 정렬 개선",
+      "관절낭 신장에 의한 가동범위 증가",
+      "근방추 억제",
+      "삼킴 패턴 개선"
+    ],
+    answer: 3,
+    explanation:
+      "Grade III mobilization은 관절 낭·인대를 신장시켜 가동범위(ROM)를 증가시키는 목적이다.",
+    keywords: ["Kaltenborn", "grade 3", "joint capsule stretch"]
+  },
+
+  {
+    question: "팔꿉관절 굽힘이 제한된 환자에게 적용할 수 있는 가장 적절한 관절가동술은?",
+    options: [
+      "앞쪽 활주와 가쪽 당김",
+      "뒤쪽 활주와 가쪽 당김",
+      "아래쪽 활주만 적용",
+      "위쪽 활주",
+      "팔꿈치 회내 가동술"
+    ],
+    answer: 1,
+    explanation:
+      "팔꿉 굽힘은 척골고랑이 전방·상방 방향으로 움직이므로 anterior glide 및 lateral distraction이 효과적이다.",
+    keywords: ["팔꿉관절", "굽힘", "mobilization"]
+  },
+
+  {
+    question: "손목의 손바닥굽힘 제한 시 가장 알맞은 가동술은?",
+    options: [
+      "뒤쪽 활주(dorsal glide)",
+      "앞쪽 활주(volar glide)",
+      "아래 활주",
+      "가쪽 당김",
+      "등쪽-손바닥 번갈아 압박"
+    ],
+    answer: 2,
+    explanation:
+      "손목 palm flexion은 수근골이 volar glide를 필요로 한다.",
+    keywords: ["손목", "flexion", "volar glide"]
+  },
+
+  // ==========================
+  // 2. 신장(스트레칭)
+  // ==========================
+  {
+    question: "스트레칭 시 '근방추의 민감도를 줄여 근육 긴장을 낮추는 기전'으로 가장 알맞은 것은?",
+    options: [
+      "Golgi tendon organ 억제",
+      "근방추 1a 신경 흥분 증가",
+      "자동억제(autogenic inhibition)",
+      "상호억제(reciprocal inhibition)",
+      "근섬유 횡단 미끄러짐 증가"
+    ],
+    answer: 3,
+    explanation:
+      "자동억제는 GTO 활성 증가로 근육 긴장을 감소시켜 스트레칭을 용이하게 한다.",
+    keywords: ["스트레칭", "GTO", "자동억제"]
+  },
+
+  {
+    question: "햄스트링 신장에서 가장 효과적인 PNF 기법은?",
+    options: [
+      "Contract-relax",
+      "Hold-relax",
+      "Rhythmic initiation",
+      "Repeated contraction",
+      "Agonist reversal"
+    ],
+    answer: 2,
+    explanation:
+      "Hold-relax는 긴장성 억제를 활용하여 단축된 근육 신장에 매우 효과적이다.",
+    keywords: ["PNF", "hold relax", "hamstring stretch"]
+  },
+
+  // ==========================
+  // 3. 근력 강화(K strengthening)
+  // ==========================
+  {
+    question: "근비대(hypertrophy)를 위한 적절한 강도는?",
+    options: [
+      "1RM의 30% 이하",
+      "1RM의 40~50%",
+      "1RM의 60~80%",
+      "1RM의 90% 이상",
+      "1RM과 무관하게 반복수만 증가"
+    ],
+    answer: 3,
+    explanation:
+      "근비대는 60~80% 1RM 강도가 가장 효과적이다.",
+    keywords: ["strength training", "1RM", "hypertrophy"]
+  },
+
+  {
+    question: "SAID 원리의 의미로 가장 적절한 것은?",
+    options: [
+      "단순 반복이 중요하다",
+      "근육은 무작위 자극에 가장 잘 적응한다",
+      "특정한 자극에 대해 특정한 적응이 일어난다",
+      "과부하가 있으면 항상 손상된다",
+      "저강도 운동이 항상 효율적이다"
+    ],
+    answer: 3,
+    explanation:
+      "SAID(Specific Adaptation to Imposed Demand)는 '주어진 요구에 따른 특정 적응'이라는 개념으로 트레이닝 원칙의 핵심이다.",
+    keywords: ["SAID", "specific adaptation"]
+  },
+
+  {
+    question: "등척성 근수축(isometric)의 대표적 장점은?",
+    options: [
+      "관절가동범위가 크게 증가한다",
+      "속도에 따라 저항이 자동 조절된다",
+      "관절 움직임 없이 근력 증가 가능",
+      "근피로가 거의 없다",
+      "심혈관계 부담이 없다"
+    ],
+    answer: 3,
+    explanation:
+      "등척성은 관절 움직임 없이 근활성 증가가 가능하여 초기 재활에 좋다.",
+    keywords: ["isometric", "등척성"]
+  },
+
+  // ==========================
+  // 4. PNF
+  // ==========================
+  {
+    question: "PNF D2 Flexion 상지 패턴의 특징으로 가장 적절한 것은?",
+    options: [
+      "어깨 모음·안쪽돌림·내전",
+      "어깨 벌림·가쪽돌림·폄",
+      "어깨 벌림·가쪽돌림·굽힘",
+      "어깨 모음·가쪽돌림·굽힘",
+      "어깨 가쪽돌림만 증가"
+    ],
+    answer: 3,
+    explanation:
+      "D2 Flexion은 '검을 뽑는 동작'으로 어깨 벌림·가쪽돌림·굽힘이 핵심 특징이다.",
+    keywords: ["PNF", "D2 flexion"]
+  },
+
+  {
+    question: "Rhythmic initiation 기법의 목적은?",
+    options: [
+      "고속 근력 향상",
+      "근육의 반사적 강화",
+      "근긴장 감소 + 움직임 학습 향상",
+      "운동 속도 변동 향상",
+      "지구력 향상"
+    ],
+    answer: 3,
+    explanation:
+      "Rhythmic initiation은 '이완 → 유도 → 능동 → 저항' 단계로 이루어지며, 운동 학습 및 긴장 감소에 좋다.",
+    keywords: ["PNF", "rhythmic initiation"]
+  },
+
+  // ==========================
+  // 5. 전기치료(Electrotherapy)
+  // ==========================
+  {
+    question: "TENS에서 '통증 급감이 빠르게 필요한' 환자에게 적절한 모드는?",
+    options: [
+      "Acupuncture-like TENS",
+      "Brief intense TENS",
+      "Modulated TENS",
+      "Burst TENS",
+      "Interferential TENS"
+    ],
+    answer: 2,
+    explanation:
+      "Brief intense TENS는 강하고 빠른 진통 효과를 제공한다.",
+    keywords: ["TENS", "brief intense"]
+  },
+
+  {
+    question: "NMES가 적합한 상황으로 가장 알맞은 것은?",
+    options: [
+      "섬유근육통 통증 조절",
+      "만성적인 허리통증",
+      "근위축 방지·근수축 재교육",
+      "근연축 감소",
+      "심폐지구력 증가"
+    ],
+    answer: 3,
+    explanation:
+      "NMES는 주로 근수축 재교육과 근위축 방지에 사용된다.",
+    keywords: ["NMES", "근재교육"]
+  },
+
+  {
+    question: "초음파 치료 시 열적 효과를 가장 크게 만드는 조건은?",
+    options: [
+      "1 MHz · 20% duty cycle",
+      "1 MHz · continuous mode",
+      "3 MHz · 20% duty cycle",
+      "3 MHz · 20% pulsed",
+      "1 MHz · 10% duty cycle"
+    ],
+    answer: 2,
+    explanation:
+      "열 효과는 1MHz · 지속파(continuous)에서 가장 크다.",
+    keywords: ["ultrasound", "thermal effect"]
+  },
+
+  // ==========================
+  // 6. 온·냉치료
+  // ==========================
+  {
+    question: "얼음 마사지(cryotherapy)의 금기로 가장 적절한 것은?",
+    options: [
+      "급성 염증",
+      "부종",
+      "Raynaud 현상",
+      "근경련",
+      "운동전 통증 감소 목적"
+    ],
+    answer: 3,
+    explanation:
+      "Raynaud 환자에게 냉치료는 절대 금기이다.",
+    keywords: ["cryotherapy", "금기"]
+  },
+
+  {
+    question: "온열치료의 생리학적 작용으로 옳은 것은?",
+    options: [
+      "혈류 감소",
+      "근경련 증가",
+      "통증역치 감소",
+      "조직 신장성 증가",
+      "교감신경 항진"
+    ],
+    answer: 4,
+    explanation:
+      "열은 조직 신장성과 혈류 증가를 유도한다.",
+    keywords: ["heat therapy", "stretching"]
+  },
+
+  // ==========================
+  // 7. 심폐재활
+  // ==========================
+  {
+    question: "호흡근 강화 훈련 시 가장 중요한 원리는?",
+    options: [
+      "고강도 단시간",
+      "흡기근 저항 증가",
+      "호기근의 저항 증가",
+      "폐활량 최대치 유지",
+      "산소포화도와 무관하게 지속"
+    ],
+    answer: 2,
+    explanation:
+      "IMT(흡기근 강화)는 저항을 증가시키는 방식으로 진행된다.",
+    keywords: ["IMT", "호흡근 강화"]
+  },
+
+  {
+    question: "배액 체위(postural drainage)에서 상엽 앞구역 배액에 적절한 자세는?",
+    options: [
+      "훌쩍 엎드린 Trendelenburg",
+      "곧게 앉은 자세",
+      "옆으로 눕고 고관절 굽힘",
+      "엎드린 자세 + 20도 기울임",
+      "반좌위에서 몸통 후방 경사"
+    ],
+    answer: 2,
+    explanation:
+      "상엽 앞구역은 기본적으로 환자를 앉힌 자세에서 가장 잘 배액된다.",
+    keywords: ["postural drainage", "upper lobe anterior"]
+  },
+
+  // ==========================
+  // 8. 균형·보행훈련
+  // ==========================
+  {
+    question: "균형훈련 난이도 증가 원칙으로 가장 적절한 것은?",
+    options: [
+      "감각 단서를 최대한 유지",
+      "지지면 넓히기",
+      "시각 정보 제거하기",
+      "지면 반응 최소화",
+      "상지 지지 증가"
+    ],
+    answer: 3,
+    explanation:
+      "난이도 상승 = 시각 제거·지지면 축소·불안정성 증가 등이 핵심이다.",
+    keywords: ["balance training", "난이도 증가"]
+  },
+
+  {
+    question: "보행훈련에서 ‘체중지지 줄이기’가 가능한 장비는?",
+    options: [
+      "AFO",
+      "KAFO",
+      "바퀴 보행기",
+      "체중지지 트레드밀(BWSTT)",
+      "지팡이"
+    ],
+    answer: 4,
+    explanation:
+      "BWSTT는 체중 일부를 경감시키고 안전한 반복훈련이 가능하다.",
+    keywords: ["BWSTT", "gait training"]
+  },
+
+  {
+    question: "계단 오르기 초기 단계에서 가장 중요한 근육은?",
+    options: [
+      "햄스트링",
+      "넙다리네갈래근",
+      "비복근",
+      "대퇴근막장근",
+      "중간볼기근"
+    ],
+    answer: 2,
+    explanation:
+      "계단 오르기에서 초기 '체중 들기'는 넙다리네갈래근의 강한 무릎폄이 핵심이다.",
+    keywords: ["stair climbing", "quad strength"]
+  },
+
+  // ==========================
+  // 9. 기능 훈련(Function)
+  // ==========================
+  {
+    question: "기능훈련에서 'task-specific training'의 가장 중요한 원리는?",
+    options: [
+      "모든 동작을 분리하여 연습",
+      "비슷한 동작을 무작위로 반복",
+      "실제 수행과 동일한 환경에서 반복 연습",
+      "느린 속도 유지",
+      "힘보다 유연성을 우선"
+    ],
+    answer: 3,
+    explanation:
+      "task-specific training은 실제 과제(환경·속도·도구 포함)에서의 반복이 핵심이다.",
+    keywords: ["task specific", "function training"]
+  },
+  {
+    question: "기능 독립도를 높이기 위해 가장 중요한 요소는?",
+    options: [
+      "근육량 증가",
+      "특정부위 유연성 증가",
+      "과제 난이도 감소",
+      "문맥·환경에서 실제 수행(successful reps)",
+      "속도 중심 훈련"
+    ],
+    answer: 4,
+    explanation:
+      "기능독립도는 '성공적 과제 수행의 반복'이 가장 직접적으로 영향을 준다.",
+    keywords: ["functional independence"]
+  },
+{
+    question: "짧아진 장딴지근(gastrocnemius) 스트레칭 시 가장 중요한 요소는?",
+    options: [
+      "무릎을 굽힌 상태에서 발목을 등쪽굽힘",
+      "무릎을 편 상태에서 발목을 등쪽굽힘",
+      "발목을 바깥번짐 후 안쪽번짐 반복",
+      "무릎-발목을 동시에 굽힘",
+      "발목을 최대한 안쪽번짐 유지"
+    ],
+    answer: 2,
+    explanation:
+      "장딴지근은 무릎과 발목을 모두 지나는 2관절근. 무릎 폄 상태에서 스트레칭해야 한다.",
+    keywords: ["Gastrocnemius", "stretch", "2-joint muscle"]
+  },
+
+  {
+    question: "짧아진 장요근(iliopsoas)의 스트레칭 시 흔히 나타나는 보상은?",
+    options: [
+      "허리 굽힘 증가",
+      "허리 폄 증가",
+      "골반 뒤기울임",
+      "발목 과도한 가쪽번짐",
+      "두부 전방전위 감소"
+    ],
+    answer: 2,
+    explanation:
+      "장요근 단축은 허리 폄(lordosis 증가)을 보상적으로 유발한다.",
+    keywords: ["iliopsoas", "compensation"]
+  },
+
+  // ==========================
+  // 33~35. 근력강화 고난도 사례형
+  // ==========================
+  {
+    question: "근력강화에서 '파워(power)' 훈련의 핵심 원리는?",
+    options: [
+      "저속·고저항",
+      "고속·저저항",
+      "고속·고저항",
+      "저속·저저항",
+      "지구력 중심"
+    ],
+    answer: 3,
+    explanation:
+      "파워는 고저항·고속 수축이 핵심이다.",
+    keywords: ["power training", "velocity", "strength"]
+  },
+
+  {
+    question: "편마비 환자에서 초기 하지 근력강화를 위해 가장 적절한 접근은?",
+    options: [
+      "등속성 훈련",
+      "폐쇄사슬 기반 체중지지 운동",
+      "저항 증가 오픈체인 운동",
+      "점프 트레이닝",
+      "고속 근력 훈련"
+    ],
+    answer: 2,
+    explanation:
+      "초기에는 안정성 확보와 공동근수축을 돕는 폐쇄사슬이 가장 안전·효율적.",
+    keywords: ["CLOSED CHAIN", "stroke"]
+  },
+
+  {
+    question: "등척성(isometric) 훈련의 주된 기전으로 옳은 것은?",
+    options: [
+      "근섬유 수 증가",
+      "근방추 흥분 증가",
+      "관절가동범위 증가",
+      "모터유닛 동원 증가",
+      "수축속도 증가"
+    ],
+    answer: 4,
+    explanation:
+      "등척성은 모터유닛 동원 증가 → 초기 근력 향상.",
+    keywords: ["isometric", "motor unit"]
+  },
+
+  // ==========================
+  // 36~39. PNF 고급
+  // ==========================
+  {
+    question: "PNF Hold-Relax-Active Contraction(HR-AC)의 핵심 목적은?",
+    options: [
+      "조직 긴장 증가",
+      "근육의 탄성 감소",
+      "가동범위 증가 + 기능적 강화",
+      "빠른 수축을 통한 파워 증가",
+      "반사적 수축 억제 최소화"
+    ],
+    answer: 3,
+    explanation:
+      "HR-AC는 신장 + 기능적 근활성 증가 두 가지 효과를 가진다.",
+    keywords: ["PNF", "HR-AC"]
+  },
+
+  {
+    question: "PNF 접근 중 고유수용감각을 가장 강하게 자극하는 기법은?",
+    options: [
+      "Stabilizing reversal",
+      "Rhythmic rotation",
+      "Hold-relax",
+      "Contract-relax",
+      "Rhythmic initiation"
+    ],
+    answer: 1,
+    explanation:
+      "Stabilizing reversal은 안정성·공동수축을 극대화하며 고유수용감각 촉진에 매우 효과적.",
+    keywords: ["PNF", "stabilizing reversal"]
+  },
+
+  {
+    question: "편마비 환자에서 몸통 안정성 향상을 위해 가장 적절한 PNF 기법은?",
+    options: [
+      "Dynamic reversal",
+      "Rhythmic stabilization",
+      "Agonist reversal",
+      "Quick stretch",
+      "Hold-relax"
+    ],
+    answer: 2,
+    explanation:
+      "Rhythmic stabilization은 몸통 안정성과 균형 향상에 가장 효과적.",
+    keywords: ["PNF", "trunk control"]
+  },
+
+  // ==========================
+  // 40~45. 전기치료 심화
+  // ==========================
+  {
+    question: "신경손상 초기(신경지배 상실)에서 근위축 예방 시 사용하는 전류는?",
+    options: [
+      "고주파 TENS",
+      "러시안 전류",
+      "직류(DC) 전기자극",
+      "high-volt pulsed current",
+      "interferential current"
+    ],
+    answer: 3,
+    explanation:
+      "신경지배가 없는 초기 근육은 HVPC가 가장 효과적(부종·위축 예방).",
+    keywords: ["HVPC", "denervation"]
+  },
+
+  {
+    question: "치유 초기 부종 관리에 가장 적합한 전기치료 방식은?",
+    options: [
+      "NMES",
+      "IFC",
+      "HVPC 음극치료",
+      "러시안 전류 50Hz",
+      "Burst TENS"
+    ],
+    answer: 3,
+    explanation:
+      "HVPC(음극)는 부종 억제에 매우 효과적.",
+    keywords: ["HVPC", "edema"]
+  },
+
+  {
+    question: "IFC의 가장 큰 장점은?",
+    options: [
+      "피부 저항 감소로 깊은 조직 자극 가능",
+      "짧은 펄스폭으로 표층 자극 강화",
+      "근수축 촉진",
+      "진동치료 대체 가능",
+      "온열효과 증가"
+    ],
+    answer: 1,
+    explanation:
+      "IFC는 피부 저항을 줄여 깊은 조직까지 자극 가능.",
+    keywords: ["IFC", "deep stimulation"]
+  },
+
+  // ==========================
+  // 46~48. 초음파 심화
+  // ==========================
+  {
+    question: "초음파 치료에서 'cavitation'을 최소화하기 위한 적절한 조건은?",
+    options: [
+      "높은 강도 + 지속파",
+      "짧은 시간 + 지속파",
+      "짧은 시간 + 맥동파",
+      "긴 시간 + 높은 강도",
+      "3 MHz + 지속파"
+    ],
+    answer: 3,
+    explanation:
+      "cavitation은 열·압력 변화가 큰 지속파에서 증가하므로 pulsed가 더 안전.",
+    keywords: ["ultrasound", "cavitation"]
+  },
+
+  {
+    question: "초음파 3MHz의 특징으로 옳은 것은?",
+    options: [
+      "관통 깊이가 깊다(5cm 이상)",
+      "표층 구조에 열 효과가 크다",
+      "근육 깊은층에 가장 효과적",
+      "관절염 치료에만 사용",
+      "골조직에는 사용 불가"
+    ],
+    answer: 2,
+    explanation:
+      "3MHz는 얕은 구조에 강한 열을 전달한다(1~2cm).",
+    keywords: ["3MHz", "superficial heating"]
+  },
+
+  // ==========================
+  // 49~52. 온·냉치료 심화
+  // ==========================
+  {
+    question: "냉치료 시 나타나는 'hunting reaction(Lewis reaction)'의 의미는?",
+    options: [
+      "혈관이 지속적으로 수축",
+      "혈관이 지속적으로 확장",
+      "수축-확장 주기적 반복",
+      "근섬유가 파열됨",
+      "통각 민감도 감소 없음"
+    ],
+    answer: 3,
+    explanation:
+      "지속 냉각 시 혈류 회복을 위한 수축-확장 반복 반응이 발생한다.",
+    keywords: ["hunting reaction", "cryotherapy"]
+  },
+
+  {
+    question: "전기담수(contrast bath)의 주요 생리적 효과는?",
+    options: [
+      "심박수 감소",
+      "통증 증가",
+      "부종 감소 및 혈류 개선",
+      "기립성 저혈압 예방",
+      "근력 증가"
+    ],
+    answer: 3,
+    explanation:
+      "온·냉 교대는 혈류 펌핑 효과 → 부종 감소·순환 증가.",
+    keywords: ["contrast bath", "edema"]
+  },
+
+  // ==========================
+  // 53~56. 심폐재활 심화
+  // ==========================
+  {
+    question: "COPD 환자의 호흡훈련 중 'pursed-lip breathing'의 핵심 목표는?",
+    options: [
+      "폐포 환기 감소",
+      "호기 유량 증가",
+      "기도 허탈 방지",
+      "심박수 감소",
+      "흡기근 강화"
+    ],
+    answer: 3,
+    explanation:
+      "입술 오므리기호흡은 호기저항 증가 → 기도 허탈 방지.",
+    keywords: ["COPD", "pursed lip"]
+  },
+
+  {
+    question: "호흡근 피로가 있는 환자에게 가장 우선 제공해야 하는 개입은?",
+    options: [
+      "고강도 심폐운동",
+      "횡격막호흡",
+      "빠른 호기 훈련",
+      "늑간근 스트레칭",
+      "심호흡 반복"
+    ],
+    answer: 2,
+    explanation:
+      "횡격막호흡은 에너지 효율이 높고 근피로 감소에 매우 효과적.",
+    keywords: ["diaphragmatic breathing"]
+  },
+
+  // ==========================
+  // 57~60. 균형·보행 심화
+  // ==========================
+  {
+    question: "균형훈련의 난이도를 가장 빠르게 증가시키는 요소는?",
+    options: [
+      "지지면 넓히기",
+      "시각정보 제거",
+      "상지 지지 증가",
+      "걷기속도 감소",
+      "지면평평 유지"
+    ],
+    answer: 2,
+    explanation:
+      "시각 정보 제거는 난이도를 급격히 증가시킨다.",
+    keywords: ["balance", "vision removal"]
+  },
+
+  {
+    question: "구릉지 보행에서 하퇴삼두근이 담당하는 주요 역할은?",
+    options: [
+      "초기 접촉 충격흡수",
+      "체중지지 후 고정",
+      "전진 추진력 증가",
+      "무릎 폄 보조",
+      "무게중심 이동 감소"
+    ],
+    answer: 3,
+    explanation:
+      "비복근·가자미근은 추진력을 제공하여 구릉지 보행 안정에 핵심 역할.",
+    keywords: ["gait", "push off"]
+  },
+{
+    question: "앞정강근 근활성 감소로 발처짐이 있는 환자에게 FES 적용 시 가장 적절한 타이밍은?",
+    options: [
+      "발끝떼기 직후",
+      "중간디딤기",
+      "발꿈치닿기 순간",
+      "발끝접지기",
+      "평지 보행 시 전력기"
+    ],
+    answer: 1,
+    explanation:
+      "FES는 발등굽힘을 보조해야 하므로 '발끝떼기 직전~스윙 초기'에 자극해야 한다.",
+    keywords: ["FES", "foot drop", "anterior tibialis"]
+  },
+  {
+    question: "NMES를 통한 근력강화에서 가장 적절한 전기 자극 주파수는?",
+    options: ["5–10 Hz", "10–20 Hz", "20–30 Hz", "35–50 Hz", "80–100 Hz"],
+    answer: 4,
+    explanation: "근력 강화 목적 NMES는 보통 35–50Hz가 가장 적용된다.",
+    keywords: ["NMES", "strengthening"]
+  },
+  {
+    question: "편마비 환자에서 어깨 아탈구 예방을 위해 FES 적용 부위로 가장 적절한 것은?",
+    options: [
+      "삼각근 앞섬유",
+      "삼각근 가운데섬유",
+      "삼각근 뒤섬유",
+      "가시아래근",
+      "위팔두갈래근"
+    ],
+    answer: 2,
+    explanation:
+      "어깨 아탈구 예방 목적 FES는 삼각근 가운데섬유가 가장 효과적이다.",
+    keywords: ["FES", "shoulder subluxation"]
+  },
+  {
+    question: "NMES 적용 시 강도 설정의 기본 원칙으로 옳은 것은?",
+    options: [
+      "감각만 느껴질 정도",
+      "근육 떨림이 최소화될 정도",
+      "가시적 근수축을 충분히 유발할 만큼",
+      "통증 발생 직전까지",
+      "근육 피로를 유발할 만큼 최대 강도"
+    ],
+    answer: 3,
+    explanation: "근력 강화 목적 NMES는 '가시적 수축'이 필수다.",
+    keywords: ["NMES", "intensity"]
+  },
+  {
+    question: "FES 보행훈련에서 가장 기대할 수 없는 효과는?",
+    options: [
+      "발 처짐 감소",
+      "보행 속도 증가",
+      "보행 시 대칭성 증가",
+      "근방추 민감도 증가",
+      "신경가소성 향상"
+    ],
+    answer: 4,
+    explanation:
+      "FES는 과흥분성 감소, 신경가소성 증가에 효과적이나 근방추 민감도를 증가시키지 않는다.",
+    keywords: ["FES", "gait"]
+  },
+
+  // ===============================
+  // 66~70 : 테이핑 Kinesio & Rigid
+  // ===============================
+  {
+    question: "키네시오 테이핑에서 근육 촉진(facilitation)을 위한 기본 방향은?",
+    options: [
+      "근복 → 기시",
+      "기시 → 근복",
+      "양방향 교차",
+      "근복 중앙만 적용",
+      "관절면에만 적용"
+    ],
+    answer: 2,
+    explanation:
+      "근 촉진 테이핑은 '기시 → 정지(근복)' 방향 적용이 원칙이다.",
+    keywords: ["kinesio", "facilitation"]
+  },
+  {
+    question: "슬개골 안정화 목적으로 Rigid 테이핑을 적용할 때 가장 중요한 요소는?",
+    options: [
+      "테이프 탄성",
+      "피부 이완 후 부착",
+      "슬개골을 안쪽으로 당기는 교정력",
+      "슬개골을 위쪽으로 견인",
+      "테이프 폭 줄이기"
+    ],
+    answer: 3,
+    explanation: "슬개골 추적 이상 → 내측 견인이 핵심.",
+    keywords: ["rigid tape", "patellar tracking"]
+  },
+  {
+    question: "림프 순환 개선 테이핑의 특징으로 가장 옳은 것은?",
+    options: [
+      "높은 텐션 적용",
+      "피부를 압박하여 부종 억제",
+      "피부를 살짝 들어 올려 공간 확보",
+      "근긴장 증가",
+      "관절 가동성 감소"
+    ],
+    answer: 3,
+    explanation:
+      "림프 테이핑은 피부를 lifting하여 림프 흐름을 개선한다.",
+    keywords: ["kinesio", "lymph"]
+  },
+  {
+    question: "키네시오 테이프 사용 시 금기 중 옳은 것은?",
+    options: [
+      "근긴장 증가",
+      "피부 손상 부위",
+      "부종 감소 목적",
+      "근육 촉진",
+      "과도한 관절 가동범위"
+    ],
+    answer: 2,
+    explanation:
+      "피부손상, 감염, 알레르기 부위는 금기이다.",
+    keywords: ["kinesio", "contraindication"]
+  },
+  {
+    question: "어깨충돌 증후군에서 키네시오 테이핑 목적은?",
+    options: [
+      "삼각근 활성 증가",
+      "위팔뼈 머리 상방 이동 촉진",
+      "어깨뼈 후경사와 위쪽돌림 촉진",
+      "가시위근 억제",
+      "관절 가동범위 제한"
+    ],
+    answer: 3,
+    explanation:
+      "충돌 감소 위해 '어깨뼈 후경사·위쪽돌림'을 보조하는 테이핑이 핵심.",
+    keywords: ["shoulder impingement", "taping"]
+  },
+
+  // ===============================
+  // 71~75 : 도수치료 Mobilization 심화
+  // ===============================
+  {
+    question: "Grade III Mobilization의 목적은?",
+    options: [
+      "통증 억제",
+      "초기 가동성 확보",
+      "관절 가동범위 증가",
+      "관절면 감각입력 감소",
+      "근력 강화"
+    ],
+    answer: 3,
+    explanation:
+      "Grade III·IV는 ROM 증가 목적.",
+    keywords: ["mobilization", "grade III"]
+  },
+  {
+    question: "어깨관절 벌림 제한 시 적용하는 일반적 접촉 방향은?",
+    options: [
+      "위쪽 활주",
+      "뒤쪽 활주",
+      "앞쪽 활주",
+      "아래쪽 활주",
+      "회전 활주"
+    ],
+    answer: 4,
+    explanation:
+      "어깨 벌림 제한 → inferior glide.",
+    keywords: ["GH joint", "inferior glide"]
+  },
+  {
+    question: "정강넙다리관절 굽힘 제한 시 가장 적절한 활주는?",
+    options: [
+      "앞쪽 활주",
+      "뒤쪽 활주",
+      "가쪽 활주",
+      "안쪽 활주",
+      "위쪽 활주"
+    ],
+    answer: 2,
+    explanation: "무릎 굽힘 제한 → posterior glide.",
+    keywords: ["knee mobilization"]
+  },
+  {
+    question: "요추의 통증 민감도 증가 환자에서 초기 도수치료 접근 원칙은?",
+    options: [
+      "강한 Grade IV 적용",
+      "회전 조작 우선",
+      "통증 없는 범위에서 작은 진폭 움직임",
+      "가쪽굽힘 강제",
+      "고속 스러스트"
+    ],
+    answer: 3,
+    explanation:
+      "초기에는 pain-free small oscillation이 안정적이다.",
+    keywords: ["manual therapy"]
+  },
+  {
+    question: "도수치료 시 금기인 경우는?",
+    options: [
+      "경미한 근경직",
+      "가벼운 관절염",
+      "불안정성, 골절 위험",
+      "근력 약화",
+      "수술 후 8주 경과"
+    ],
+    answer: 3,
+    explanation: "불안정·종양·골절·감염은 금기.",
+    keywords: ["contraindication", "manual"]
+  },
+
+  // ===============================
+  // 76~80 : 신경계 중재(NDT, CIMT)
+  // ===============================
+  {
+    question: "Bobath(NDT) 접근의 핵심 원리는?",
+    options: [
+      "보조 최소화하여 손상측 과사용 유도",
+      "정상 움직임 패턴 촉진",
+      "환경 자극 최소화",
+      "과흥분성 증가 유도",
+      "대칭적 사용 억제"
+    ],
+    answer: 2,
+    explanation: "NDT = 정상 움직임 패턴 촉진이 핵심.",
+    keywords: ["NDT", "Bobath"]
+  },
+  {
+    question: "CIMT(제한유도치료)의 주요 금기는?",
+    options: [
+      "치료 의지가 높은 환자",
+      "상지 최소한 10도 능동확장 가능",
+      "주의력 저하 심함",
+      "손상측 사용이 가능한 환자",
+      "30분 이상 집중 가능"
+    ],
+    answer: 3,
+    explanation:
+      "주의력·인지 문제는 CIMT의 큰 금기 중 하나.",
+    keywords: ["CIMT", "contraindication"]
+  },
+  {
+    question: "편마비 환자의 과흥분성 관리 중 적절한 전략은?",
+    options: [
+      "빠른 신장 자극",
+      "강한 촉각 자극",
+      "천천히 유지되는 신장 및 회선",
+      "내전근 촉진",
+      "강한 저항 운동"
+    ],
+    answer: 3,
+    explanation:
+      "Spasticity 관리 = slow sustained stretch + rotation.",
+    keywords: ["spasticity", "management"]
+  },
+  {
+    question: "전정 자극을 이용한 균형 중재로 가장 적절한 것은?",
+    options: [
+      "시각 차단 후 고정자세 유지",
+      "빠른 머리 흔들기",
+      "머리 회전 속도 조절하며 VOR 훈련",
+      "지면 불안정성 제거",
+      "상지 고정"
+    ],
+    answer: 3,
+    explanation:
+      "VOR 훈련은 전정-시각 상호작용을 활용한 대표 중재.",
+    keywords: ["vestibular", "VOR"]
+  },
+  {
+    question: "Brunnstrom 단계 3 환자에게 적절한 목표는?",
+    options: [
+      "협응 동작 훈련",
+      "시너지를 벗어난 움직임",
+      "정상 속도 보행",
+      "시너지 내 운동 조절",
+      "고강도 저항 운동"
+    ],
+    answer: 4,
+    explanation: "3단계는 스파스틱·시너지 증가 → 시너지 내 조절이 우선.",
+    keywords: ["Brunnstrom"]
+  },
+
+  // ===============================
+  // 81~85 : 스포츠 재활
+  // ===============================
+  {
+    question: "근피로가 가장 빨리 발생하는 조건은?",
+    options: [
+      "저강도·고반복",
+      "고강도·지속 수축",
+      "저항 없이 고속 움직임",
+      "짧은 근수축",
+      "등척성 교대 수축"
+    ],
+    answer: 2,
+    explanation:
+      "지속적인 고강도 수축은 근피로를 급격히 유발한다.",
+    keywords: ["fatigue"]
+  },
+  {
+    question: "플라이오메트릭 훈련의 핵심 기전은?",
+    options: [
+      "근육 점탄성 감소",
+      "신장반사 억제",
+      "신장-단축 주기 활용",
+      "저속 수축 기반",
+      "등척성 강화 중심"
+    ],
+    answer: 3,
+    explanation:
+      "Stretch-shortening cycle(SSC)이 plyo 핵심.",
+    keywords: ["plyometric", "SSC"]
+  },
+  {
+    question: "스포츠 복귀(Return to Sport) 기준 중 가장 중요한 요소는?",
+    options: [
+      "통증이 전혀 없을 것",
+      "관절 가동성 70% 확보",
+      "기능검사(landing, hop test) 통과",
+      "MRI 정상",
+      "탄력붕대 착용"
+    ],
+    answer: 3,
+    explanation:
+      "스포츠 복귀는 기능검사 통과가 핵심 지표.",
+    keywords: ["RTS", "criteria"]
+  },
+  {
+    question: "햄스트링 근손상 후 고 위험 재손상 요인은?",
+    options: [
+      "편심성 근력 부족",
+      "고유수용성 증가",
+      "과도한 속도 감소",
+      "체지방 감소",
+      "수분 섭취 과다"
+    ],
+    answer: 1,
+    explanation: "햄스트링 재손상 = eccentric deficit.",
+    keywords: ["hamstring", "eccentric"]
+  },
+  {
+    question: "발목 염좌 후 가장 먼저 회복시켜야 하는 요소는?",
+    options: [
+      "근력",
+      "유산소 능력",
+      "고유수용성",
+      "파워",
+      "스피드"
+    ],
+    answer: 3,
+    explanation:
+      "발목 염좌 후 네 번째 재손상 위험 최소화 위해 proprioception이 핵심.",
+    keywords: ["ankle sprain", "proprioception"]
+  },
+
+  // ===============================
+  // 86~90 : Core / 체간 안정화
+  // ===============================
+  {
+    question: "복횡근 활성의 대표적 훈련은?",
+    options: [
+      "데드리프트",
+      "브레이싱(복부 강하게 수축)",
+      "드로잉인(drawing-in maneuver)",
+      "레그프레스",
+      "케틀벨 스윙"
+    ],
+    answer: 3,
+    explanation:
+      "Drawing-in은 TVA 활성 최적.",
+    keywords: ["TVA", "core"]
+  },
+  {
+    question: "요통 예방을 위한 체간 안정화 초기 단계 운동은?",
+    options: [
+      "플랭크 60초 유지",
+      "버드독",
+      "싯업",
+      "데드버그 + 중량",
+      "케틀벨 로테이션"
+    ],
+    answer: 2,
+    explanation:
+      "초기에는 버드독 등 low-load control 운동.",
+    keywords: ["core", "LBP"]
+  },
+  {
+    question: "골반기저근과 TVA의 관계로 적절한 설명은?",
+    options: [
+      "두 근육은 서로 독립적으로 작용한다.",
+      "동시 활성(synergistic activation)을 보인다.",
+      "한쪽이 활성되면 다른쪽은 억제된다.",
+      "호흡과 무관하다.",
+      "요추 굽힘만 담당한다."
+    ],
+    answer: 2,
+    explanation:
+      "Pelvic floor ↔ TVA는 core synergy.",
+    keywords: ["pelvic floor", "TVA"]
+  },
+  {
+    question: "체간 안정화 훈련에서 가장 늦게 도입해야 하는 요소는?",
+    options: [
+      "불안정 지지면",
+      "호흡 조절",
+      "척추 중립 유지",
+      "low-load activation",
+      "고속 회전 운동"
+    ],
+    answer: 5,
+    explanation:
+      "회전/파워는 마지막 단계.",
+    keywords: ["core progression"]
+  },
+  {
+    question: "체간 안정화 부족 시 흔히 나타나는 보상은?",
+    options: [
+      "엉덩관절 굽힘 감소",
+      "요추 과신전(lordosis 증가)",
+      "가쪽굽힘 증가",
+      "갈비뼈 하강",
+      "골반 후방경사 증가"
+    ],
+    answer: 2,
+    explanation: "core 약화 → anterior tilt + lordosis 증가.",
+    keywords: ["core", "compensation"]
+  },
+
+  // ===============================
+  // 91~100 : Pain · Gate · CNS sensitization
+  // ===============================
+  {
+    question: "급성 통증 관리에서 Gate control theory를 최대로 활용하는 자극은?",
+    options: [
+      "저빈도 강한 자극",
+      "고빈도 약한 자극",
+      "강한 근수축",
+      "편심성 고강도 운동",
+      "저빈도 TENS"
+    ],
+    answer: 2,
+    explanation:
+      "고빈도·저강도 TENS → Aβ 섬유 자극 → Gate control 효과.",
+    keywords: ["TENS", "gate control"]
+  },
+  {
+    question: "중추감작(Central sensitization) 특징으로 옳지 않은 것은?",
+    options: [
+      "통각과민",
+      "이질통(allodynia)",
+      "광범위 통증",
+      "자극 강도와 통증 강도가 비례",
+      "지속성 통증"
+    ],
+    answer: 4,
+    explanation:
+      "중추감작은 자극 강도와 통증이 비례하지 않는다.",
+    keywords: ["central sensitization"]
+  },
+  {
+    question: "만성 통증 환자에게 가장 효과적인 초기 접근은?",
+    options: [
+      "고강도 근력훈련",
+      "통증 부위 지속 냉치료",
+      " graded exposure(점진적 노출)",
+      "완전 휴식",
+      "고강도 Plyo"
+    ],
+    answer: 3,
+    explanation:
+      "graded exposure는 공포회피 행동 감소에 효과적.",
+    keywords: ["chronic pain", "graded exposure"]
+  },
+  {
+    question: "심리사회적 통증 요인 중 'catastrophizing' 특징은?",
+    options: [
+      "통증을 축소",
+      "통증을 극단적으로 확대해석",
+      "회피 행동 감소",
+      "통증을 객관적으로 평가",
+      "강한 통증 내성"
+    ],
+    answer: 2,
+    explanation:
+      "Catastrophizing = 과장·재앙화 사고.",
+    keywords: ["pain psychology"]
+  },
+  {
+    question: "근막통증 중재에서 통증 감소 기전으로 가장 적절한 것은?",
+    options: [
+      "통증수용체 민감도 증가",
+      "근방추 민감도 증가",
+      "trigger point 압박 → 국소혈류 개선",
+      "근육 길이 감소",
+      "콜라겐 경화"
+    ],
+    answer: 3,
+    explanation:
+      "Trigger point ischemic pressure → 혈류 개선 → 통증 감소.",
+    keywords: ["myofascial pain"]
+  },
+  {
+    question: "통증 신경근 재교육 시 'mirror therapy'의 주요 목적은?",
+    options: [
+      "말초신경 자극 증가",
+      "통증수용체 민감도 증가",
+      "신체표상(body schema) 정상화",
+      "근력 증가",
+      "관절 가동범위 증가"
+    ],
+    answer: 3,
+    explanation:
+      "거울치료는 body schema 재구성에 효과적.",
+    keywords: ["mirror therapy"]
+  },
+  {
+    question: "만성 요통 환자의 'fear-avoidance model' 개선 전략은?",
+    options: [
+      "통증 발생 시 즉각 활동 중단",
+      "모든 활동 제한",
+      " graded activity",
+      "통증을 무시하고 과도한 운동",
+      "고강도 근력 운동 우선"
+    ],
+    answer: 3,
+    explanation:
+      "점진적 활동 증가가 fear-avoidance 감소에 핵심.",
+    keywords: ["fear avoidance"]
+  },
+  {
+    question: "도수치료 후 발생하는 국소 압통 감소의 주요 기전은?",
+    options: [
+      "C-fiber 증가",
+      "척수 억제신경로 활성",
+      "근막 두께 증가",
+      "혈류 감소",
+      "관절 불안정성 증가"
+    ],
+    answer: 2,
+    explanation:
+      "manual therapy = descending inhibition 증가 효과.",
+    keywords: ["manual", "descending inhibition"]
+  },
+  {
+    question: "신경활주(gliding) 중재가 가장 효과적인 상황은?",
+    options: [
+      "신경 압박이 심할 때",
+      "급성 염증기",
+      "경미한 신경 tension 증가",
+      "근육 파열",
+      "골절 직후"
+    ],
+    answer: 3,
+    explanation:
+      "nerve glide는 경미한 tension 변화에 효과적이며 급성염증기엔 금기다.",
+    keywords: ["nerve gliding"]
+  },
+  {
+    question: "통증 유발점(Trigger point) 중재 후 기능 향상 이유는?",
+    options: [
+      "근막 경직 증가",
+      "근섬유 길이 단축",
+      "통증 감소로 운동조절 개선",
+      "지구력 감소",
+      "신경흥분 증가"
+    ],
+    answer: 3,
+    explanation:
+      "통증이 줄면 motor control이 즉시 좋아진다.",
+    keywords: ["trigger point", "motor control"]
+  },
+{
+    question: "50세 남성이 어깨 통증을 호소한다. 수동 가동범위는 정상이지만 능동 벌림에서 통증과 약화가 있다. 가장 의심되는 병변은?",
+    options: [
+      "어깨빗장관절 염좌",
+      "가시위근 힘줄파열",
+      "삼각근 마비",
+      "어깨밑근 파열",
+      "오목위팔관절 탈구 초기"
+    ],
+    answer: 2,
+    explanation:
+      "능동은 제한되나 수동은 정상 → 힘줄 문제 의심. 특히 벌림 초기 약화는 가시위근 병변의 전형.",
+    keywords: ["회전근개", "가시위근", "능동-수동 차이"]
+  },
+
+  {
+    question: "관절가동범위 검사 중 통증은 거의 없지만 끝느낌(end-feel)이 '단단하게 제한(hard capsular)'될 때 가장 의심되는 상태는?",
+    options: [
+      "급성 염증기",
+      "근육 경련",
+      "관절낭 구축",
+      "힘줄 파열",
+      "신경근병증"
+    ],
+    answer: 3,
+    explanation:
+      "Capsular pattern + 단단한 캡슐성 end-feel은 관절낭 구축(동결견 등) 특징.",
+    keywords: ["END FEEL", "캡슐패턴"]
+  },
+
+  {
+    question: "고관절의 캡슐 패턴으로 가장 올바른 것은?",
+    options: [
+      "벌림 제한 > 폄 제한 > 안쪽돌림 제한",
+      "안쪽돌림 제한 > 벌림 제한 > 굽힘 제한",
+      "굽힘 제한 > 벌림 제한 > 바깥돌림 제한",
+      "폄 제한 > 가쪽돌림 제한 > 벌림 제한",
+      "벌림 제한만 단독으로 제한된다"
+    ],
+    answer: 2,
+    explanation:
+      "고관절 캡슐 패턴: IR 제한 > Abd 제한 > Flex 제한이 전형적인 순서.",
+    keywords: ["Capsular pattern", "고관절"]
+  },
+
+  {
+    question: "무릎관절의 비캡슐성(non-capsular) 패턴을 시사하는 소견으로 가장 적절한 것은?",
+    options: [
+      "모든 방향이 균일하게 제한",
+      "굽힘이 많이 제한되고 폄은 약간 제한",
+      "특정 한 방향만 선택적으로 제한",
+      "끝느낌이 항상 캡슐성",
+      "능동과 수동의 제한 정도가 항상 일치"
+    ],
+    answer: 3,
+    explanation:
+      "Non-capsular pattern은 '특정 방향 선택적 제한'이 핵심(예: meniscus, ligament).",
+    keywords: ["Non-capsular", "특수검사 유도"]
+  },
+
+  {
+    question: "MMT에서 중력 제거 자세(Gravity eliminated)에서 전 범위 움직임이 가능하나 저항은 버티지 못한다. 등급은?",
+    options: [
+      "Grade 2",
+      "Grade 3",
+      "Grade 4",
+      "Grade 1",
+      "Grade 5"
+    ],
+    answer: 1,
+    explanation:
+      "Full ROM in gravity eliminated → Grade 2.",
+    keywords: ["MMT", "근력등급"]
+  },
+
+  {
+    question: "심부건반사 검사에서 '항진된 반사 + 클로누스(clonus)'가 보일 때 의심되는 병변은?",
+    options: [
+      "하위운동신경원 병변",
+      "상위운동신경원 병변",
+      "말초신경 손상",
+      "근육질환",
+      "말초혈관 압박"
+    ],
+    answer: 2,
+    explanation:
+      "과반사·클로누스는 UMN 병변 대표적 소견.",
+    keywords: ["DTR", "UMN"]
+  },
+
+  {
+    question: "Babinski 징후가 양성일 때 가장 적절한 해석은?",
+    options: [
+      "후근신경 손상",
+      "피질척수로(corticospinal tract) 병변",
+      "말초신경병증",
+      "근육병증",
+      "말초신경 포착"
+    ],
+    answer: 2,
+    explanation:
+      "발바닥측 자극 시 엄지 신전 → UMN, 특히 CST 병변.",
+    keywords: ["Babinski", "UMN"]
+  },
+
+  {
+    question: "상지 신경근병증 의심 환자에서 Spurling 검사 양성 의미는?",
+    options: [
+      "쇄골 골절",
+      "목뼈 염좌",
+      "경추신경근 압박 증가",
+      "어깨충돌증후군",
+      "근막통증증후군"
+    ],
+    answer: 3,
+    explanation:
+      "Spurling: 신경근 압박을 재현하는 대표적 검사.",
+    keywords: ["Spurling", "경추신경근병증"]
+  },
+
+  {
+    question: "Phalen 검사 양성은 어떤 병변을 시사하는가?",
+    options: [
+      "척골신경 포착",
+      "정중신경 포착(수근관증후군)",
+      "요골신경 병변",
+      "C8 신경근병증",
+      "TOS"
+    ],
+    answer: 2,
+    explanation:
+      "손목 굽힘 1분 → 정중신경 포착 재현.",
+    keywords: ["Phalen", "정중신경"]
+  },
+
+  {
+    question: "Tinel 징후가 양성인 경우 의심되는 상태는?",
+    options: [
+      "힘줄염",
+      "근막염",
+      "신경재생 or 신경자극성 증가",
+      "근섬유 파열",
+      "혈관 압박"
+    ],
+    answer: 3,
+    explanation:
+      "Tinel sign = 신경 재생·자극 시 이상감각 재현.",
+    keywords: ["Tinel", "신경재생"]
+  },
+
+  {
+    question: "Shoulder apprehension test 양성 의미는?",
+    options: [
+      "회전근개 부분파열",
+      "견봉밑 충돌",
+      "앞방향 불안정성(전방 탈구 경향)",
+      "상완골 외상성 골절",
+      "관절낭 구축"
+    ],
+    answer: 3,
+    explanation:
+      "Apprehension = 전방 불안정, Bankart 병변 의심.",
+    keywords: ["Apprehension", "전방불안정"]
+  },
+
+  {
+    question: "Jobe(Empty Can) test에서 통증과 약화가 나타난다. 가장 의심되는 구조는?",
+    options: [
+      "가시위근",
+      "가시아래근",
+      "어깨밑근",
+      "삼각근",
+      "오목테두리"
+    ],
+    answer: 1,
+    explanation:
+      "Empty can = supraspinatus 특이성 높음.",
+    keywords: ["Empty can", "가시위근"]
+  },
+
+  {
+    question: "Hawkins-Kennedy 검사 양성은 어떤 상태를 시사하는가?",
+    options: [
+      "상완이두근 장두 파열",
+      "어깨뒤불안정성",
+      "견봉밑 충돌증후군",
+      "AC 관절 손상",
+      "전방 탈구"
+    ],
+    answer: 3,
+    explanation:
+      "Hawkins-Kennedy는 subacromial impingement 대표 검사.",
+    keywords: ["Hawkins", "충돌"]
+  },
+
+  {
+    question: "Lachman 검사에서 앞방향 전위가 증가하고 부드러운 종말느낌이 있다. 가장 적절한 해석은?",
+    options: [
+      "PCL 파열",
+      "MCL 파열",
+      "ACL 파열",
+      "LCL 파열",
+      "반월연골 뒤뿔 파열"
+    ],
+    answer: 3,
+    explanation:
+      "Lachman = ACL 민감도 최고.",
+    keywords: ["Lachman", "ACL"]
+  },
+
+  {
+    question: "Valgus stress test에서 무릎 30도 굽힘에서 불안정성이 크다. 무엇을 의미하는가?",
+    options: [
+      "ACL 파열",
+      "LCL 파열",
+      "MCL 파열",
+      "반월연골 파열",
+      "슬개건 파열"
+    ],
+    answer: 3,
+    explanation:
+      "Valgus → MCL. 30도 flex 시 MCL 고립 평가.",
+    keywords: ["Valgus", "MCL"]
+  },
+
+  {
+    question: "Thompson test에서 종아리 압박 시 발바닥굽힘이 나타나지 않는다. 무엇을 의미하는가?",
+    options: [
+      "정강근 파열",
+      "비복근 경련",
+      "아킬레스힘줄 파열",
+      "족저근막염",
+      "종골 피로골절"
+    ],
+    answer: 3,
+    explanation:
+      "Thompson = Achilles tendon integrity.",
+    keywords: ["Thompson", "Achilles"]
+  },
+
+  {
+    question: "SLR 검사 양성에서 가장 먼저 의심되는 상태는?",
+    options: [
+      "고관절 굴곡 구축",
+      "햄스트링 단축",
+      "L5-S1 신경근 압박",
+      "천장관절 기능장애",
+      "대둔근 경직"
+    ],
+    answer: 3,
+    explanation:
+      "SLR + 요방사통 → 신경근 압박 전형(L5·S1).",
+    keywords: ["SLR", "신경근"]
+  },
+
+  {
+    question: "FABER 검사에서 고관절 외회전 시 통증이 SI joint 방면으로 방사될 때 의미는?",
+    options: [
+      "고관절 굴곡 구축",
+      "대둔근 단축",
+      "천장관절 병변",
+      "장요근 단축",
+      "대퇴골두 무혈성괴사"
+    ],
+    answer: 3,
+    explanation:
+      "FABER에서 posterior pain → SI 병변.",
+    keywords: ["FABER", "SI joint"]
+  },
+
+  {
+    question: "경추 신경근병증 환자에게 Shoulder abduction relief test가 통증을 줄여주는 이유는?",
+    options: [
+      "견봉하 공간이 넓어져 충돌 감소",
+      "신경근 긴장이 줄고 추간공 압박 완화",
+      "상완신경총 혈류 증가",
+      "상지 근막장력 벌어짐",
+      "삼각근 보상 활동 증가"
+    ],
+    answer: 2,
+    explanation:
+      "C5–C6 radiculopathy에서 팔 올리면 신경근 traction 감소.",
+    keywords: ["Shoulder abduction relief", "Radiculopathy"]
+  },
+
+  {
+    question: "메니스커스 손상을 의심하는 검사로 가장 민감한 것은?",
+    options: [
+      "McMurray 검사",
+      "Apley distraction",
+      "Apley compression",
+      "Varus stress test",
+      "Patellar grind test"
+    ],
+    answer: 1,
+    explanation:
+      "McMurray는 clicking 재현에 매우 특화.",
+    keywords: ["McMurray", "반월연골"]
+  },
+{
+    question: "소뇌 기능 이상이 있는 환자에게서 가장 전형적으로 관찰되는 소견은?",
+    options: [
+      "근긴장 증가와 느린 민첩성",
+      "의도 떨림과 불규칙한 협응 장애",
+      "빠른 진동감각 소실",
+      "심부건반사 소실",
+      "강직과 느린 보행"
+    ],
+    answer: 2,
+    explanation:
+      "소뇌 병변의 핵심: intention tremor, dysmetria, dysdiadochokinesia.",
+    keywords: ["소뇌", "intention tremor", "협응장애"]
+  },
+
+  {
+    question: "두 점 식별검사(two-point discrimination)가 가장 민감하게 평가하는 감각 기능은?",
+    options: [
+      "통각",
+      "조잡촉각",
+      "정교촉각(discriminative touch)",
+      "온도감각",
+      "진동감각"
+    ],
+    answer: 3,
+    explanation:
+      "Two-point discrimination은 정교촉각 기능을 평가하는 대표 검사이며 DCML 경로 기능을 반영한다.",
+    keywords: ["two-point", "정교촉각", "DCML"]
+  },
+
+  {
+    question: "Stereognosis 감각 검사에서 물체 인지가 어려운 경우 가장 먼저 의심할 병변은?",
+    options: [
+      "척수시상로 손상",
+      "뒤기둥계 손상",
+      "전정기능 손상",
+      "소뇌손상",
+      "말초신경 단독 손상"
+    ],
+    answer: 2,
+    explanation:
+      "입체인지(stereognosis)는 DCML 종합감각 기능.",
+    keywords: ["stereognosis", "DCML", "후주계"]
+  },
+
+  {
+    question: "Romberg 검사에서 눈을 감으면 균형 유지가 어려워지는 경우 시사하는 문제는?",
+    options: [
+      "소뇌 병변",
+      "전정계 병변",
+      "고유감각 장애",
+      "근력저하",
+      "운동실조"
+    ],
+    answer: 3,
+    explanation:
+      "눈 감았을 때 갑자기 균형 소실 → proprioception 손상.",
+    keywords: ["Romberg", "고유감각"]
+  },
+
+  {
+    question: "Forward head posture(FHP)에서 단축되기 쉬운 근육 조합은?",
+    options: [
+      "목굽힘근·위쪽등세모근",
+      "목뒤굽힘근(아틀라스 주변)·큰가슴근",
+      "어깨올림근·목굽힘근",
+      "아래등세모근·가시가시근",
+      "배곧은근·가시근"
+    ],
+    answer: 2,
+    explanation:
+      "FHP: suboccipital 단축 + pectoralis major/minor 단축.",
+    keywords: ["FHP", "자세평가"]
+  },
+
+  {
+    question: "Genu valgum(안굽이무릎)에서 약화되기 쉬운 근육은?",
+    options: [
+      "넙다리두갈래근",
+      "가쪽넓은근",
+      "중간볼기근",
+      "모음근",
+      "넙다리네갈래근 전체"
+    ],
+    answer: 3,
+    explanation:
+      "Valgus alignment: hip abductor 약화가 큰 기여 요인.",
+    keywords: ["genu valgum", "중간볼기근"]
+  },
+
+  {
+    question: "정상 어깨관절 벌림 ROM은 약 얼마인가?",
+    options: [
+      "90°",
+      "120°",
+      "150°",
+      "180°",
+      "210°"
+    ],
+    answer: 4,
+    explanation:
+      "정상 ABD 약 180°. GH 120° + scapular upward rotation 60°.",
+    keywords: ["ROM", "어깨벌림"]
+  },
+
+  {
+    question: "무릎 폄 제한을 평가할 때 정상 종말느낌(end-feel)은?",
+    options: [
+      "단단한(hard)",
+      "부드러운(soft)",
+      "빈(empty)",
+      "캡슐성(firm)",
+      "근력성(muscular)"
+    ],
+    answer: 4,
+    explanation:
+      "Knee extension end-feel은 일반적으로 firm.",
+    keywords: ["end feel", "무릎폄"]
+  },
+
+  {
+    question: "MMT에서 중력에 저항하는 자세(against gravity)에서 전체 ROM을 완수했지만 중간 정도 저항만 버틴다. 등급은?",
+    options: [
+      "Grade 2",
+      "Grade 3",
+      "Grade 4",
+      "Grade 5",
+      "Grade 1"
+    ],
+    answer: 3,
+    explanation:
+      "Full ROM against gravity + moderate resistance = Grade 4.",
+    keywords: ["MMT", "근력4등급"]
+  },
+
+  {
+    question: "Median nerve tension test에서 통증이 재현될 때 가장 먼저 확인해야 할 병변은?",
+    options: [
+      "상완삼두근 건염",
+      "정중신경 포착",
+      "요골신경 병변",
+      "척골신경 병변",
+      "TOS 후사각 증후군"
+    ],
+    answer: 2,
+    explanation:
+      "Median nerve tension sign은 정중신경 병변 특이도 높음.",
+    keywords: ["ULNTT", "median nerve"]
+  },
+
+  {
+    question: "Adson 검사 양성은 무엇을 의미하는가?",
+    options: [
+      "쇄골 골절",
+      "정중신경 포착",
+      "사각근 사이에서의 혈관·신경 압박(TOS)",
+      "어깨 충돌",
+      "대흉근 단축"
+    ],
+    answer: 3,
+    explanation:
+      "Adson: anterior scalene → TOS 병변.",
+    keywords: ["Adson", "TOS"]
+  },
+
+  {
+    question: "AC Joint Compression test 양성 시 의심되는 진단은?",
+    options: [
+      "회전근개 파열",
+      "어깨충돌증후군",
+      "견봉빗장관절 손상",
+      "전방불안정성",
+      "상완이두근 장두건염"
+    ],
+    answer: 3,
+    explanation:
+      "AC joint sprain/arthritis 평가 검사.",
+    keywords: ["AC joint", "compression test"]
+  },
+
+  {
+    question: "Posterior apprehension test 양성의 의미는?",
+    options: [
+      "전방 불안정성",
+      "상방 불안정성",
+      "뒤방향 불안정성",
+      "Bankart 병변",
+      "충돌증후군"
+    ],
+    answer: 3,
+    explanation:
+      "Posterior instability 시 apprehension 발생.",
+    keywords: ["posterior instability", "shoulder"]
+  },
+
+  {
+    question: "Thomas test에서 허벅다리가 바닥에서 뜨는 양성 소견은 무엇을 의미하는가?",
+    options: [
+      "햄스트링 단축",
+      "넙다리곧은근 단축",
+      "장요근 단축",
+      "모음근 단축",
+      "대둔근 약화"
+    ],
+    answer: 3,
+    explanation:
+      "Thomas test 양성 → hip flexor(iliopsoas) tightness.",
+    keywords: ["Thomas test", "장요근"]
+  },
+
+  {
+    question: "Ober test에서 다리가 떨어지지 않고 위에 유지된다. 무엇이 의미되는가?",
+    options: [
+      "고관절 굴곡 구축",
+      "햄스트링 단축",
+      "장경인대(IT band) 단축",
+      "내전근 단축",
+      "중둔근 약화"
+    ],
+    answer: 3,
+    explanation:
+      "Ober test → IT band tightness.",
+    keywords: ["Ober", "IT band"]
+  },
+
+  {
+    question: "Trendelenburg sign 검사에서 반대쪽 골반이 떨어질 때 의미는?",
+    options: [
+      "큰볼기근 약화",
+      "중간볼기근 약화",
+      "넙다리두갈래근 약화",
+      "가쪽넓은근 약화",
+      "대퇴신경 마비"
+    ],
+    answer: 2,
+    explanation:
+      "Contralateral pelvic drop = gluteus medius weakness.",
+    keywords: ["Trendelenburg", "중간볼기근"]
+  },
+
+  {
+    question: "고관절 충돌(Femoroacetabular impingement)을 평가하는 대표 검사로 옳은 것은?",
+    options: [
+      "FABER",
+      "FADIR",
+      "SLR",
+      "Ober",
+      "Yeoman"
+    ],
+    answer: 2,
+    explanation:
+      "FADIR = anterior FAI 재현에 가장 민감함.",
+    keywords: ["FAI", "FADIR"]
+  },
+
+  {
+    question: "Patellar grind test 양성 시 의심되는 병변은?",
+    options: [
+      "슬개건 파열",
+      "십자인대 파열",
+      "슬개대퇴관절 통증증후군(PFPS)",
+      "내측반월연골 뒤뿔 파열",
+      "후방십자인대 긴장"
+    ],
+    answer: 3,
+    explanation:
+      "Clarke test(Grind test)는 PFPS 대표 검사.",
+    keywords: ["PFPS", "Patellar grind"]
+  },
+
+  {
+    question: "Tinels sign at wrist → 손목에서 양성일 경우 정중신경 문제. 그렇다면 팔꿈치에서 Tinel 양성 시 의심할 것은?",
+    options: [
+      "흉곽출구증후군",
+      "척골신경 포착(주관절 터널)",
+      "정중신경 수근관증후군",
+      "요골신경 마비",
+      "상관없음"
+    ],
+    answer: 2,
+    explanation:
+      "Cubital tunnel에서 Tinel 양성 = ulnar neuropathy.",
+    keywords: ["Tinel elbow", "cubital tunnel"]
+  },
+
+  {
+    question: "요추 신경근병증 환자에서 Crossed SLR 양성 의미는?",
+    options: [
+      "햄스트링 단축",
+      "고관절 충돌",
+      "추간판 탈출로 인한 심한 신경근 압박",
+      "SI joint 병변",
+      "대둔근 경직"
+    ],
+    answer: 3,
+    explanation:
+      "반대쪽 다리 올릴 때 통증 → 큰 디스크 병변 의심.",
+    keywords: ["Crossed SLR", "radiculopathy"]
+  },
+{
+    question:
+      "보행 분석에서 한쪽 골반이 고정된 패턴으로 보이며, 반대쪽 다리가 지나치게 들어올려져 진행하는 특징을 보인다. 가장 가능성이 높은 보행 이상은?",
+    options: [
+      "Trendelenburg gait",
+      "Circumduction gait",
+      "Vaulting gait",
+      "Hip hiking gait",
+      "Quadriceps avoidance gait"
+    ],
+    answer: 4,
+    explanation:
+      "Hip hiking gait는 골반을 올려 swing을 확보하는 보행. 반대는 vaulting, circumduction과 감별 필요.",
+    keywords: ["gait", "hip hiking"]
+  },
+
+  {
+    question:
+      "발끝이 바닥에 끌리고, 발목의 능동적 발등굽힘이 거의 되지 않아서 발을 내딛을 때 앞쪽으로 털어내는 형태의 보행은?",
+    options: [
+      "Antalgic gait",
+      "Steppage gait",
+      "Ataxic gait",
+      "Parkinsonian gait",
+      "Scissoring gait"
+    ],
+    answer: 2,
+    explanation:
+      "Steppage gait = 발목 신전근 약화(깊은종아리신경). 발이 끌리므로 과도한 hip flexion 사용.",
+    keywords: ["steppage", "foot drop"]
+  },
+
+  {
+    question:
+      "소뇌 병변 환자 보행을 평가할 때 가장 전형적으로 나타나는 형태는?",
+    options: [
+      "좁은 보폭과 빠른 보행",
+      "넓은 보폭, 흔들림 많은 보행",
+      "발끝 끌림이 있는 보행",
+      "무릎 과신전 보행",
+      "골반 상승이 반복되는 보행"
+    ],
+    answer: 2,
+    explanation:
+      "소뇌 병변 → wide base + staggering walking(불안정한 보행).",
+    keywords: ["cerebellum", "ataxic gait"]
+  },
+
+  {
+    question:
+      "한쪽 무릎을 폄할 때 통증을 피하려고 무릎을 과도하게 굽힌 채 보행하는 패턴은?",
+    options: [
+      "Quadriceps avoidance gait",
+      "Trendelenburg gait",
+      "Gluteus maximus gait",
+      "Vaulting gait",
+      "Scissoring gait"
+    ],
+    answer: 1,
+    explanation:
+      "Quadriceps weakness or pain → knee extension 회피 → 굽힌 채 보행.",
+    keywords: ["quadriceps avoidance"]
+  },
+
+  {
+    question:
+      "Parkinson 보행에서 가장 특징적인 소견은?",
+    options: [
+      "보폭 증가",
+      "팔 스윙 증가",
+      "앞쪽으로 기울어진 체간과 작은 보폭",
+      "넓은 보폭과 측면 동요",
+      "발끝 짚는 보행"
+    ],
+    answer: 3,
+    explanation:
+      "Parkinsonian gait = stooped posture + shuffling gait + 감소된 arm swing.",
+    keywords: ["Parkinson gait"]
+  },
+
+  {
+    question:
+      "Scissoring gait는 어떤 환자에서 주로 관찰되는가?",
+    options: [
+      "말초신경 손상",
+      "편마비",
+      "경직형 양하지마비",
+      "소뇌실조",
+      "척수손상 ASIA A"
+    ],
+    answer: 3,
+    explanation:
+      "Scissoring gait = hip adductor spasticity → 경직형 diplegia에서 흔함.",
+    keywords: ["scissoring", "CP"]
+  },
+
+  {
+    question:
+      "Q-angle이 비정상적으로 증가한 환자에게 가장 연관된 병변은?",
+    options: [
+      "PFPS(슬개대퇴통증증후군)",
+      "햄스트링 단축",
+      "TFL 약화",
+      "비복근 단축",
+      "내측광근 긴장 증가"
+    ],
+    answer: 1,
+    explanation:
+      "Q-angle↑ → patellar lateral tracking → PFPS와 강하게 연관.",
+    keywords: ["Q angle", "PFPS"]
+  },
+
+  {
+    question:
+      "고관절 기능장애 환자에서 Trendelenburg sign 양성 시, 가장 먼저 고려해야 할 원인은?",
+    options: [
+      "큰볼기근 약화",
+      "중간볼기근 약화",
+      "장요근 단축",
+      "햄스트링 경직",
+      "장경인대 긴장"
+    ],
+    answer: 2,
+    explanation:
+      "중간볼기근(hip abductor) 약화가 핵심.",
+    keywords: ["Trendelenburg"]
+  },
+
+  {
+    question:
+      "한쪽 다리가 짧다고 의심될 때, 구조적 다리길이부족을 확인하는 대표 평가는?",
+    options: [
+      "Galeazzi test",
+      "SLR test",
+      "FABER test",
+      "Thomas test",
+      "McMurray test"
+    ],
+    answer: 1,
+    explanation:
+      "Galeazzi test = tibia/femur 길이 차이 확인.",
+    keywords: ["LLD", "Galeazzi"]
+  },
+
+  {
+    question:
+      "기능적 다리길이차(Leg length discrepancy)에서 가장 흔한 원인은?",
+    options: [
+      "경골 길이 감소",
+      "대퇴골 길이 감소",
+      "골반전방경사 또는 회전",
+      "사두근 단축",
+      "하퇴삼두근 약화"
+    ],
+    answer: 3,
+    explanation:
+      "LLD의 대부분은 pelvis rotation/tilt로 인한 기능적 차이.",
+    keywords: ["LLD", "pelvic tilt"]
+  },
+
+  {
+    question:
+      "소뇌검사 중 빠른 교대운동(diadochokinesia)을 시키는 이유는?",
+    options: [
+      "감각통합능력 평가",
+      "근력 평가",
+      "균형전략 평가",
+      "협응 능력 평가",
+      "근지구력 평가"
+    ],
+    answer: 4,
+    explanation:
+      "소뇌 기능 핵심: rapid alternating movement → coordination.",
+    keywords: ["소뇌", "diadochokinesia"]
+  },
+
+  {
+    question:
+      "Heel-to-shin test에서 발꿈치를 정강뼈 위로 부드럽게 이동시키지 못하고 흔들리는 경우 가장 의심되는 부위는?",
+    options: [
+      "기저핵",
+      "소뇌",
+      "전정기관",
+      "대뇌피질",
+      "척수뒤기둥"
+    ],
+    answer: 2,
+    explanation:
+      "Heel-to-shin은 소뇌 기능 대표 검사.",
+    keywords: ["heel to shin", "cerebellum"]
+  },
+
+  {
+    question:
+      "체간 기울기 증가, 발 스윙 시 골반 과상승, 반대쪽 발목 과한 발등굽힘이 관찰된다. 어떤 보행 대체 전략인가?",
+    options: [
+      "Vaulting gait",
+      "Hip hiking gait",
+      "Circumduction gait",
+      "Trendelenburg gait",
+      "Steppage gait"
+    ],
+    answer: 1,
+    explanation:
+      "Vaulting = contralateral ankle plantarflexion to clear swing leg.",
+    keywords: ["vaulting"]
+  },
+
+  {
+    question:
+      "한 환자가 걸을 때 발이 안으로 겹치듯 들어오며, 다리가 가위처럼 교차된다. 원인은?",
+    options: [
+      "넙다리두갈래근 약화",
+      "모음근 경직",
+      "벌림근 약화",
+      "발목 과내반",
+      "무릎 외반"
+    ],
+    answer: 2,
+    explanation:
+      "Scissoring gait = adductor spasticity.",
+    keywords: ["scissoring"]
+  },
+
+  {
+    question:
+      "척수종양이 의심될 때 가장 우선 확인해야 할 Red flag은?",
+    options: [
+      "밤에 악화되는 통증",
+      "운동 시 통증 증가",
+      "스트레칭 시 완화",
+      "휴식 시 통증 소실",
+      "특정 동작에서만 통증"
+    ],
+    answer: 1,
+    explanation:
+      "Night pain + rest pain은 척수종양/중증 병변의 강력한 red flag.",
+    keywords: ["red flag", "spinal tumor"]
+  },
+
+  {
+    question:
+      "고관절 굴곡 구축을 감별하기 위한 대표 검사 조합은?",
+    options: [
+      "SLR + FABER",
+      "Thomas test + Ely test",
+      "Ober + Trendelenburg",
+      "Scour test + FADIR",
+      "Yeoman + Gaenslen"
+    ],
+    answer: 2,
+    explanation:
+      "Thomas = hip flexor; Ely = rectus femoris 단축.",
+    keywords: ["hip flexor", "Ely"]
+  },
+
+  {
+    question:
+      "체간 전방기울기가 과도하고 햄스트링이 짧아 보이며, 골반이 뒤로 말리는 단면이 관찰된다. 가장 가능성이 높은 정렬 이상은?",
+    options: [
+      "전방경사 증가",
+      "후방경사 증가",
+      "편평등",
+      "요추전만 증가",
+      "골반 비대칭"
+    ],
+    answer: 2,
+    explanation:
+      "Pelvic posterior tilt → hamstring tight, decreased lordosis.",
+    keywords: ["posture", "posterior tilt"]
+  },
+
+  {
+    question:
+      "cerebellar rebound phenomenon(홀덴 현상)을 확인하는 이유는?",
+    options: [
+      "강직 평가",
+      "반사 평가",
+      "자기 억제 조절능력 평가",
+      "근긴장도 평가",
+      "위치감각 평가"
+    ],
+    answer: 3,
+    explanation:
+      "Rebound phenomenon = 소뇌 억제 기능 실패 여부 확인.",
+    keywords: ["rebound", "cerebellum"]
+  },
+
+  {
+    question:
+      "균형 평가 중 ankle strategy가 적절히 사용되지 못하는 경우 나타나는 보상 전략은?",
+    options: [
+      "hip strategy 증가",
+      "arm strategy 증가",
+      "ankle strategy 증가",
+      "no strategy",
+      "cross-over step 증가"
+    ],
+    answer: 1,
+    explanation:
+      "발목전략 부족 → hip strategy or stepping 사용 증가.",
+    keywords: ["balance", "hip strategy"]
+  },
+
+  {
+    question:
+      "한 환자가 SLR은 정상인데, FABER과 Gaenslen 검사에서 통증이 재현된다면 가장 가능성이 높은 구조는?",
+    options: [
+      "요추신경근",
+      "고관절 전방관절낭",
+      "엉치엉덩관절(SI joint)",
+      "대둔근",
+      "슬개대퇴관절"
+    ],
+    answer: 3,
+    explanation:
+      "FABER + Gaenslen → SIJ provocation test.",
+    keywords: ["SIJ", "Gaenslen"]
+  },
+{
+    question: "어깨관절의 가동범위 제한이 있는 환자에게 Maitland Grade III를 적용하려 한다. 이 기법의 핵심 목적은 무엇인가?",
+    options: [
+      "통증 감소를 위한 작은 진폭의 초반 범위 진동",
+      "관절의 긴장 완화를 위한 정적 견인",
+      "가동범위 확보를 위한 큰 진폭의 끝범위 접근",
+      "마찰교대 압박으로 점액낭의 유착 제거",
+      "근방추 민감도 저하를 통한 근이완"
+    ],
+    answer: 3,
+    explanation:
+      "Maitland Grade III는 큰 진폭, 끝범위까지 접근하여 관절 가동범위를 증가시키는 목적이다.",
+    keywords: ["Maitland", "Grade III", "관절가동술"]
+  },
+  {
+    question: "Kaltenborn Grade II(traction)의 주된 목적은 무엇인가?",
+    options: [
+      "통증 감소만을 위한 초경량 견인",
+      "관절면 간의 정렬 회복 및 가동성 증가",
+      "관절막의 급성 염증 완화",
+      "관절면 분리를 통한 변위 정복",
+      "근육 방추 억제를 통한 신장반사 감소"
+    ],
+    answer: 2,
+    explanation:
+      "Kaltenborn Grade II는 관절면의 정렬 개선과 가동성 증가를 위한 'taking up the slack' 단계이다.",
+    keywords: ["Kaltenborn", "Grade II", "traction"]
+  },
+  {
+    question: "Neurodynamic test에서 SLR 시 통증이 증가한 환자에게 신경가동술을 적용할 때 가장 적절한 원리는?",
+    options: [
+      "신경을 지속적으로 늘려 조직 신장을 유도한다.",
+      "근육을 먼저 이완한 뒤 신경을 end-range까지 밀어붙인다.",
+      "tensioner 기법과 slider 기법 중 통증 민감도에 맞춰 선택한다.",
+      "급성기에는 신경가동술을 금한다.",
+      "말초에서 근위부 방향으로만 적용해야 한다."
+    ],
+    answer: 3,
+    explanation:
+      "신경가동술은 slider와 tensioner 중 통증 민감도·신경 민감도에 따라 선택한다. 급성기라도 slider는 가능하다.",
+    keywords: ["신경가동술", "neurodynamic", "SLR"]
+  },
+  {
+    question: "Kaltenborn concave–convex 법칙에 따라, 오목 관절면이 움직일 때 미끄러짐(glide)의 방향은?",
+    options: [
+      "굴신 방향과 동일하게 움직인다.",
+      "굴신 방향과 반대 방향으로 움직인다.",
+      "항상 내회전 방향으로 움직인다.",
+      "항상 관절의 접선 방향으로만 이동한다.",
+      "볼록 관절면의 표면 방향에 따라 달라진다."
+    ],
+    answer: 1,
+    explanation:
+      "오목 관절면 움직임 → 굴신(osteokinematic)과 glide 방향이 동일하게 발생한다.",
+    keywords: ["오목볼록법칙", "arthrokinematics"]
+  },
+  {
+    question: "Mulligan MWM 적용 시 필수 조건으로 옳은 것은?",
+    options: [
+      "치료자는 관절을 고정하고 환자는 움직이면 안 된다.",
+      "통증을 약간 유발하는 것이 정상 반응이다.",
+      "통증이 없는 상태에서 즉각적인 기능 향상을 보여야 한다.",
+      "관절면을 강하게 잡아당겨 distraction과 함께 적용한다.",
+      "항상 Grade V thrust와 병행해야 효과가 있다."
+    ],
+    answer: 3,
+    explanation:
+      "MWM의 핵심은 '통증 없는 상태에서 즉각적인 기능 향상'. 통증이 있으면 적용 실패.",
+    keywords: ["MWM", "Mulligan"]
+  },
+  {
+    question: "어깨 외전 제한을 가진 환자에게 inferior glide를 적용하는 목적은?",
+    options: [
+      "어깨 가쪽돌림 증가",
+      "오목위팔관절 벌림 증가",
+      "위팔뼈 머리의 앞쪽 미끄러짐 감소",
+      "어깨뼈의 위쪽돌림 촉진",
+      "봉우리빗장관절의 벌림 증가"
+    ],
+    answer: 2,
+    explanation:
+      "어깨 벌림(abduction) 시 convex–concave 법칙에 따라 inferior glide가 필요하다.",
+    keywords: ["어깨관절", "inferior glide"]
+  },
+  {
+    question: "팔굽관절 굽힘 제한이 있는 환자에서 Maitland Grade II가 적절한 이유는?",
+    options: [
+      "급성통증 조절",
+      "가동범위 증가",
+      "근막 유착 분해",
+      "말초신경 불활성화",
+      "골성 관절낭 스트레칭"
+    ],
+    answer: 1,
+    explanation:
+      "Grade II는 통증 조절 목적의 큰 진폭 중간 범위 mobilization이다.",
+    keywords: ["Maitland", "Grade II"]
+  },
+  {
+    question: "Kaltenborn Grade III의 효과로 가장 적절한 것은?",
+    options: [
+      "통증 조절",
+      "관절면 분리(distraction)로 ROM 실제 증가",
+      "관절낭 혈류 증가",
+      "근방추 억제",
+      "근섬유 재배열"
+    ],
+    answer: 2,
+    explanation:
+      "Grade III는 관절면 separation을 통한 ROM 증가가 목적이다.",
+    keywords: ["Kaltenborn", "Grade III"]
+  },
+  {
+    question: "MWM 적용 중 통증이 지속적으로 발생한다면 가장 적절한 대처는?",
+    options: [
+      "반복하여 통증 적응을 유도한다.",
+      "더 강한 force를 가한다.",
+      "각도와 방향을 미세 조정하여 통증 없는 방향을 찾는다.",
+      "재빠른 thrust 기법으로 전환한다.",
+      "조기 가동술은 금기이므로 즉시 중단한다."
+    ],
+    answer: 3,
+    explanation:
+      "MWM의 핵심은 pain-free. 통증이 있으면 방향·각도·force를 조정해야 한다.",
+    keywords: ["MWM", "통증 없는 범위"]
+  },
+  {
+    question: "고관절 굽힘 제한 환자에게 앞쪽 glide를 적용하는 목적은?",
+    options: [
+      "굽힘 증가",
+      "폄 증가",
+      "벌림 증가",
+      "안쪽돌림 증가",
+      "가쪽돌림 증가"
+    ],
+    answer: 2,
+    explanation:
+      "고관절 폄(extension) 증가 → anterior glide가 필요하다.",
+    keywords: ["고관절", "anterior glide"]
+  },
+  {
+    question: "경추의 관절가동술 후 어지러움과 nystagmus이 발생했다. 가장 먼저 의심해야 하는 것은?",
+    options: [
+      "척수신경 압박",
+      "척추동맥 기능부전",
+      "근육 피로",
+      "교근의 경직",
+      "맥관반사"
+    ],
+    answer: 2,
+    explanation:
+      "경추 MT 후 vertigo, nystagmus → 즉시 VBI(척추동맥 부전) 의심.",
+    keywords: ["VBI", "경추 mobilization"]
+  },
+  {
+    question: "슬개대퇴관절 통증을 가진 환자에게 medial glide를 적용하는 이유는?",
+    options: [
+      "슬개골 외측 치우침 감소",
+      "슬개골 상방 이동 증가",
+      "대퇴사두근 활성 증가",
+      "관절면 압박 증가",
+      "ITB 긴장 증가"
+    ],
+    answer: 1,
+    explanation:
+      "PFPS의 대표적 문제인 lateral tracking을 개선하기 위해 medial glide 적용.",
+    keywords: ["슬개대퇴관절", "PFPS", "medial glide"]
+  },
+  {
+    question: "도수치료 후 Rebound pain이 나타나는 것은 무엇을 의미하는가?",
+    options: [
+      "관절낭이 충분히 스트레칭됨",
+      "과도한 force 또는 잘못된 방향",
+      "신경가동술이 제대로 적용됨",
+      "근막이완이 성공적으로 이루어짐",
+      "연골 회복 과정"
+    ],
+    answer: 2,
+    explanation:
+      "Rebound pain = 과도한 mobilization force 또는 잘못된 방향 적용.",
+    keywords: ["rebound pain", "MT"]
+  },
+  {
+    question: "Neurodynamic slider 기술의 특징은?",
+    options: [
+      "신경 길이를 최대한 늘려 장력을 증가시킨다.",
+      "신경 양끝을 동시에 늘린다.",
+      "한쪽에서 신장되면 반대쪽에서 이완되어 신경 이동성이 증가한다.",
+      "급성기에는 금기이다.",
+      "말초신경에는 적용할 수 없다."
+    ],
+    answer: 3,
+    explanation:
+      "Slider = 한쪽 tension 증가 시 반대측 slack → 신경 이동성 증가.",
+    keywords: ["neurodynamic slider"]
+  },
+  {
+    question: "근막이완(soft tissue mobilization)의 대표적 생리 효과는?",
+    options: [
+      "신경 전도속도 증가",
+      "근방추 민감도 증가",
+      "유착 감소 및 근막 장력 정상화",
+      "관절연골의 치유 촉진",
+      "골밀도 증가"
+    ],
+    answer: 3,
+    explanation:
+      "근막이완은 유착 감소, 긴장 정상화가 주요 효과.",
+    keywords: ["근막이완", "soft tissue"]
+  },
+  {
+    question: "고관절 내회전 제한 환자에게 posterior glide를 적용하는 이유는?",
+    options: [
+      "내회전 증가",
+      "외회전 증가",
+      "벌림 증가",
+      "굽힘 증가",
+      "신연 증가"
+    ],
+    answer: 1,
+    explanation:
+      "고관절 내회전 증가 목적 → posterior glide가 필요.",
+    keywords: ["고관절", "posterior glide"]
+  },
+  {
+    question: "MWM에서 벨트(traction belt)를 사용하는 목적은?",
+    options: [
+      "관절면 압박 증가",
+      "치료자의 수기 강도 분산 및 안정적 traction 제공",
+      "관절면 rotation 강화",
+      "근육 활성화 억제",
+      "통증 유발점 찾기"
+    ],
+    answer: 2,
+    explanation:
+      "벨트는 traction을 안정적으로 유지하고 치료자의 힘 부담을 줄여준다.",
+    keywords: ["MWM", "belt"]
+  },
+  {
+    question: "어깨 가쪽돌림 제한에서 anterior glide를 적용하는 근거는?",
+    options: [
+      "거의 모든 방향에서 anterior glide는 금기이다.",
+      "어깨 가쪽돌림 시 볼록면의 roll과 glide가 동일 방향이다.",
+      "가쪽돌림 시 볼록면이 뒤로 roll하고 앞으로 glide한다.",
+      "가쪽돌림 시 posterior glide가 필요하다.",
+      "가쪽돌림은 오목면 규칙을 따른다."
+    ],
+    answer: 3,
+    explanation:
+      "볼록면 규칙: external rotation → posterior roll + anterior glide.",
+    keywords: ["어깨", "external rotation", "glide"]
+  },
+  {
+    question: "팔꿉관절 폄 제한에서 olecranon fossa tightness가 의심될 때 가장 적절한 mobilization?",
+    options: [
+      "anterior glide",
+      "posterior glide",
+      "distraction",
+      "medial glide",
+      "lateral glide"
+    ],
+    answer: 2,
+    explanation:
+      "팔꿉 폄 증가 → posterior glide 적용.",
+    keywords: ["팔꿉관절", "posterior glide"]
+  },
+  {
+    question: "발목 가쪽번짐 염좌 후 anterior talofibular ligament 손상이 의심될 때 적용하기 부적절한 기법은?",
+    options: [
+      "talus posterior glide",
+      "talocrural distraction",
+      "초기 등척성 운동",
+      "MWM pain-free dorsiflexion",
+      "발목 내번 강제 스트레칭"
+    ],
+    answer: 5,
+    explanation:
+      "ATFL 손상 후 early phase에서 inversion stretch는 금기.",
+    keywords: ["ATFL", "발목염좌"]
+  },
+{
+    question: "무릎관절 퇴행성 관절염 환자가 계단 오르기에서 통증을 호소한다. 근력검사 결과 대퇴사두근 약화가 뚜렷하다. 초기 단계에서 가장 적절한 저항운동 처방은?",
+    options: [
+      "1RM의 80%로 5회 이하 고강도 파워운동",
+      "1RM의 20~30%로 고반복 지구력운동",
+      "1RM의 40~60%로 통증 없는 범위의 등척성 또는 저강도 등장성",
+      "등속성 장비를 이용한 최대속도 훈련",
+      "편심성 위주 고부하 저속운동"
+    ],
+    answer: 3,
+    explanation:
+      "초기 근력 저하 환자에서 40~60% 1RM의 저중강도 운동이 안전하며 등척성은 통증 조절에 유리하다.",
+    keywords: ["운동처방", "1RM", "대퇴사두근"]
+  },
+  {
+    question: "근력 강화 목표 환자에게 ACSM 기준으로 권장되는 세트·반복 조합은?",
+    options: [
+      "1RM 30%로 20~30회",
+      "1RM 60~70%로 8~12회",
+      "1RM 90% 이상으로 20회",
+      "1RM 40%로 3~5회",
+      "1RM 20%로 5~8회"
+    ],
+    answer: 2,
+    explanation:
+      "ACSM 근력 강화 기준: 60~70% 1RM, 8~12회 반복이 대표적이다.",
+    keywords: ["ACSM", "근력운동"]
+  },
+  {
+    question: "햄스트링 단축이 있는 환자에게 정적 스트레칭을 적용할 때 적절한 유지 시간은?",
+    options: [
+      "1~2초",
+      "5초 미만",
+      "10~15초",
+      "15~30초",
+      "1~2분 지속"
+    ],
+    answer: 4,
+    explanation:
+      "효과적인 정적 스트레칭 유지시간은 15~30초가 표준 권장치이다.",
+    keywords: ["정적스트레칭", "유지시간"]
+  },
+  {
+    question: "편심성 수축 훈련의 장점으로 가장 적절한 것은?",
+    options: [
+      "근피로를 최소화해 초보자에게 적합하다.",
+      "부하가 적어 근육 손상 위험이 낮다.",
+      "같은 부하에서 더 큰 장력을 발생시키며 기능적 감속 역할을 한다.",
+      "신경계 활성화를 가장 적게 요구한다.",
+      "빠른 속도에서만 효과가 나타난다."
+    ],
+    answer: 3,
+    explanation:
+      "편심성 수축은 더 큰 힘을 낼 수 있고 감속·충격흡수에 핵심이다.",
+    keywords: ["편심성", "eccentric"]
+  },
+  {
+    question: "허리 통증 환자에게 코어 안정화 훈련을 계획 중이다. 가장 먼저 적용해야 할 단계는?",
+    options: [
+      "불안정 표면에서 플랭크 변형",
+      "고속 방향전환 드릴",
+      "중립척추 유지하며 복횡근 활성",
+      "데드리프트 고중량 훈련",
+      "시각피드백 없이 바로 동적 과제 적용"
+    ],
+    answer: 3,
+    explanation:
+      "코어 안정화 첫 단계는 '중립척추 확보 + 복횡근 활성'이다.",
+    keywords: ["코어", "복횡근"]
+  },
+  {
+    question: "PNF Hold-Relax 기법의 핵심 생리적 원리는?",
+    options: [
+      "역상성 억제",
+      "자가억제(autogenic inhibition)",
+      "교차 억제",
+      "젖산 제거 촉진",
+      "감마 모터뉴런 강화"
+    ],
+    answer: 2,
+    explanation:
+      "Hold-relax는 대상 근육의 등척성 수축 → GTO 활성 → 자가억제로 신장 허용 증가.",
+    keywords: ["PNF", "Hold-relax"]
+  },
+  {
+    question: "고령 환자에게 균형 향상 운동을 적용하려 한다. 가장 안전한 초기 방법은?",
+    options: [
+      "외발서기 30초",
+      "보폭 축소 보행",
+      "넓은 지지면 + 시각 피드백 제공",
+      "고속 러닝머신 걷기",
+      "불안정 지면에서 폐안 보행"
+    ],
+    answer: 3,
+    explanation:
+      "초기 균형훈련은 넓은 지지면과 시각피드백 제공이 기본.",
+    keywords: ["균형훈련", "지지면"]
+  },
+  {
+    question: "근지구력 향상을 위해 권장되는 운동 강도는?",
+    options: [
+      "1RM 20~50%에서 고반복",
+      "1RM 70~90%에서 저반복",
+      "1RM 10% 이하의 저부하",
+      "1RM 80%에서 fast-twitch 유도",
+      "1RM 100% 최대하중"
+    ],
+    answer: 1,
+    explanation:
+      "근지구력은 저중강도(20~50% 1RM) + 고반복이 표준.",
+    keywords: ["근지구력", "1RM"]
+  },
+  {
+    question: "만성 요통 환자가 ‘허리 굽힘 시 통증 감소’ 패턴을 보인다. 가장 우선 적용해야 할 운동 전략은?",
+    options: [
+      "맥켄지 신전 운동 반복",
+      "체간 굽힘 기반의 유연성 운동",
+      "편심성 등척성 허리 폄 강화",
+      "빠른 방향전환 운동",
+      "중립척추 유지 운동"
+    ],
+    answer: 2,
+    explanation:
+      "굽힘 시 통증 감소 → 굽힘 선호 패턴 → 굽힘 기반 스트레칭·운동 우선.",
+    keywords: ["요통", "directional preference"]
+  },
+  {
+    question: "정적인 스트레칭과 비교해 ‘탄성 스트레칭(ballistic)’의 문제점은?",
+    options: [
+      "근방추 억제를 유도한다.",
+      "GTO 활성화를 증가시킨다.",
+      "반사적 근수축을 일으켜 부상 위험을 높인다.",
+      "근육의 최대길이를 안정적으로 증가시킨다.",
+      "초보자에게 가장 안전하다."
+    ],
+    answer: 3,
+    explanation:
+      "ballistic은 반동 동작으로 근방추 stretch reflex 유발 → 부상 위험 증가.",
+    keywords: ["ballistic stretch", "stretch reflex"]
+  },
+  {
+    question: "슬개대퇴통증 증후군(PFPS) 환자에게 가장 적절한 운동은?",
+    options: [
+      "deep squat 고부하",
+      "무릎 60~90도 구간에서 오픈체인 운동",
+      "무릎 0~30도 구간에서 오픈체인 운동",
+      "언덕 내려가기 훈련",
+      "발끝 내반 스트레칭"
+    ],
+    answer: 3,
+    explanation:
+      "PFPS에서는 무릎 0~30°에서 대퇴사두근 open chain 운동이 슬개골 압박이 가장 적다.",
+    keywords: ["PFPS", "open chain"]
+  },
+  {
+    question: "편마비 환자에게 Early standing 훈련 시 가장 중요한 기저 목표는?",
+    options: [
+      "빠른 보행 속도 증가",
+      "균등한 체중지지와 정렬 확립",
+      "고강도 저항운동",
+      "지지면 축소",
+      "불안정 플랫폼 사용"
+    ],
+    answer: 2,
+    explanation:
+      "초기 기립훈련의 핵심은 체중지지 균형과 정렬 확립이다.",
+    keywords: ["편마비", "기립훈련"]
+  },
+  {
+    question: "파워(power) 향상 운동의 가장 특징적인 요소는?",
+    options: [
+      "저속 + 고저항",
+      "고속 + 중저항",
+      "저속 + 저항 최소화",
+      "등척성 수축 반복",
+      "편심성만 사용"
+    ],
+    answer: 2,
+    explanation:
+      "Power = force × velocity → 고속 중저항이 핵심.",
+    keywords: ["파워훈련"]
+  },
+  {
+    question: "등척성 수축의 장점으로 가장 적절한 것은?",
+    options: [
+      "전 관절가동범위에서 근력 향상",
+      "관절 움직임 없이 근력을 증가",
+      "빠른 근파워 증가",
+      "심혈관 부하 감소",
+      "신경근 촉진 최소화"
+    ],
+    answer: 2,
+    explanation:
+      "등척성은 관절 움직임 없이 근력 유지·향상에 유리하다.",
+    keywords: ["등척성"]
+  },
+  {
+    question: "운동 후 DOMS가 가장 심하게 나타나는 수축 형태는?",
+    options: [
+      "동심성",
+      "등척성",
+      "편심성",
+      "빠른 플라이오메트릭",
+      "유산소 운동"
+    ],
+    answer: 3,
+    explanation:
+      "편심성은 구조적 스트레스가 커 DOMS가 가장 강하게 나타난다.",
+    keywords: ["DOMS", "eccentric"]
+  },
+  {
+    question: "PNF Rhythmic Stabilization의 목적은?",
+    options: [
+      "길항근의 동심성 수축 강화",
+      "관절 안정성 향상과 체간 반응성 증가",
+      "유연성 최대 증가",
+      "근파워 향상",
+      "고유감각 억제"
+    ],
+    answer: 2,
+    explanation:
+      "Rhythmic stabilization은 불안정한 방향으로 번갈아 힘을 주어 안정성과 고유감각 향상.",
+    keywords: ["PNF", "rhythmic stabilization"]
+  },
+  {
+    question: "플라이오메트릭 운동의 생리적 핵심 기반은?",
+    options: [
+      "stretch reflex 억제",
+      "stretch-shortening cycle",
+      "근방추 억제",
+      "GTO 지속적 활성",
+      "지속적 등척성"
+    ],
+    answer: 2,
+    explanation:
+      "플라이오메트릭 = SSC(신장–단축 사이클).",
+    keywords: ["플라이오메트릭", "SSC"]
+  },
+  {
+    question: "근력 향상 프로그램 진행 시 '점진적 과부하'의 대표적 방법은?",
+    options: [
+      "반복수 감소",
+      "운동 강도 감소",
+      "부하·세트·반복 점진 증가",
+      "휴식시간 증가",
+      "운동 빈도 감소"
+    ],
+    answer: 3,
+    explanation:
+      "점진적 과부하는 부하·세트·반복·속도를 점진적으로 증가한다.",
+    keywords: ["과부하", "progressive overload"]
+  },
+  {
+    question: "고령 환자에게 저항 운동을 적용할 때 가장 중요한 요소는?",
+    options: [
+      "탈진할 때까지 반복",
+      "중량을 최대한 높게 설정",
+      "낮은 강도 높은 빈도로 신경계 적응 유도",
+      "탄성 스트레칭 병행",
+      "불안정 지면에서 훈련 시작"
+    ],
+    answer: 3,
+    explanation:
+      "고령자의 근력 향상은 신경계 적응이 중요하며 저~중강도 고빈도가 안전.",
+    keywords: ["고령자운동", "저항운동"]
+  },
+  {
+    question: "슬개건염 환자의 대표 재활 전략은?",
+    options: [
+      "고속 플라이오메트릭 우선",
+      "편심성 스쿼트 훈련",
+      "등척성만 시행",
+      "스트레칭만 시행",
+      "무릎 내반 보행 유도"
+    ],
+    answer: 2,
+    explanation:
+      "슬개건염(patellar tendinopathy) = 편심성 스쿼트가 근거 가장 강함.",
+    keywords: ["슬개건염", "편심성"]
+  },
+{
+    question: "정강뼈신경 손상으로 발바닥굽힘이 약화된 환자에게 NMES를 이용해 근수축을 유도하려 한다. 가장 효과적으로 모터포인트를 자극하기 위한 전류 특성은?",
+    options: [
+      "장시간 지속되는 연속 직류",
+      "짧은 펄스폭(50µs 이하)과 낮은 주파수",
+      "중등도 펄스폭(200–350µs)과 35–50Hz의 유지수축이 가능한 주파수",
+      "고주파(>100Hz)의 감각신경 위주 자극",
+      "극성 변화가 없는 교류로 1초 이하 burst"
+    ],
+    answer: 3,
+    explanation:
+      "근수축 목적 NMES: 200–350µs 펄스폭 + 35–50Hz가 대표적이다.",
+    keywords: ["NMES", "펄스폭", "근수축"]
+  },
+  {
+    question: "급성 발목 염좌로 부종과 통증이 심한 환자에게 전기치료를 계획한다. 가장 적절한 선택은?",
+    options: [
+      "고전류 강도의 간섭전류 IFC",
+      "고주파 TENS(100Hz 이상) 감각 레벨",
+      "저주파 TENS(2Hz) 근수축 유도",
+      "NMES로 발목 주변 근육을 최대 수축",
+      "고강도 초음파로 심부 가열"
+    ],
+    answer: 2,
+    explanation:
+      "급성 통증에는 high-frequency TENS가 효과적이며 감각레벨 적용이 기본이다.",
+    keywords: ["급성통증", "TENS", "고주파"]
+  },
+  {
+    question: "근위축 환자에게 러시안 전기자극(Russian stimulation)을 적용하려 한다. 전형적 파라미터는?",
+    options: [
+      "1,000Hz carrier + 50Hz burst",
+      "10Hz 연속파",
+      "300Hz carrier + 120Hz burst",
+      "2Hz burst for analgesia",
+      "50Hz continuous DC"
+    ],
+    answer: 1,
+    explanation:
+      "Russian stimulation의 고유 파라미터: 2,500Hz carrier → 50Hz burst.",
+    keywords: ["러시안자극", "2500Hz", "50Hz"]
+  },
+  {
+    question: "정중신경 손상 초기 환자에게 근지구력보다 ‘신경재교육’이 목표일 때 적절한 전기 자극 강도는?",
+    options: [
+      "강한 근수축이 일어나는 수준",
+      "약한 감각만 느껴지는 최소감지강도",
+      "통증 바로 아래의 강도",
+      "근육 피로를 유발하는 최대강도",
+      "강한 편심성 수축 유발 레벨"
+    ],
+    answer: 2,
+    explanation:
+      "감각재교육·신경재교육 초기에는 최소감지 감각 수준이 원칙이다.",
+    keywords: ["감각재교육", "정중신경"]
+  },
+  {
+    question: "어깨 충돌증후군 환자에게 초음파를 적용하려 한다. ‘열치료 목적’ 초음파 조건은?",
+    options: [
+      "0.5MHz, 연속파 100%",
+      "3MHz, 연속파 100%",
+      "3MHz, 20% pulsed",
+      "1MHz, 20% pulsed",
+      "0.5MHz, pulsed 10%"
+    ],
+    answer: 2,
+    explanation:
+      "표재 조직 warming: 3MHz + continuous(100%).",
+    keywords: ["초음파", "열효과"]
+  },
+  {
+    question: "급성 건염 환자에게 초음파를 사용할 때 가장 적절한 모드는?",
+    options: [
+      "3MHz 연속파",
+      "1MHz 연속파",
+      "3MHz pulsed 20%",
+      "1MHz pulsed 100%",
+      "심부가열 목표로 continuous 0.5MHz"
+    ],
+    answer: 3,
+    explanation:
+      "급성 조직에는 pulsed mode(20%)로 기계적 효과 위주가 기본.",
+    keywords: ["초음파", "급성건염"]
+  },
+  {
+    question: "레이저 치료(LLLT) 효과 중 가장 근거가 높은 작용은?",
+    options: [
+      "근방추 민감도 완전 억제",
+      "ATP 합성 증가 및 조직 치유 촉진",
+      "심부가열 통한 근이완",
+      "말초신경 전도속도 즉각적 증가",
+      "강한 편심성 근력 향상"
+    ],
+    answer: 2,
+    explanation:
+      "LLLT는 세포 대사 활성(ATP↑)과 치유 촉진 근거가 가장 확실하다.",
+    keywords: ["레이저", "LLLT", "ATP"]
+  },
+  {
+    question: "간섭전류 IFC 적용 시 깊은 조직까지 자극이 잘 전달되는 주요 이유는?",
+    options: [
+      "DC 전류이기 때문에",
+      "두 전극의 교차점에서 ‘beat frequency’가 생성되기 때문",
+      "고저항 피부를 완전히 우회하기 때문",
+      "펄스 폭이 매우 길기 때문",
+      "전류가 직접적으로 근막을 분리시키기 때문"
+    ],
+    answer: 2,
+    explanation:
+      "IFC는 두 중주파 교차 → beat frequency 생성 → 심부 자극.",
+    keywords: ["IFC", "간섭전류"]
+  },
+  {
+    question: "TENS 적용 시 ‘하행성 억제 통증조절’과 가장 관련된 형태는?",
+    options: [
+      "고주파 TENS(100Hz 이상)",
+      "저주파 TENS(2~10Hz) + 강한 근수축",
+      "burst TENS 2Hz",
+      "감각 TENS minimal level",
+      "skin brushing 자극"
+    ],
+    answer: 2,
+    explanation:
+      "저주파 강한 자극은 엔돌핀·descending inhibition 활성화를 유도한다.",
+    keywords: ["TENS", "하행성억제", "엔돌핀"]
+  },
+  {
+    question: "경피신경자극 시 극성 선택이 중요한 상황은?",
+    options: [
+      "근력강화 목적 NMES",
+      "중추성 통증관리",
+      "이온도입법(iontophoresis)",
+      "고주파 TENS",
+      "IFC beat 조절"
+    ],
+    answer: 3,
+    explanation:
+      "iontophoresis는 약물의 전하와 극성 매칭이 핵심이다.",
+    keywords: ["iontophoresis", "극성"]
+  },
+  {
+    question: "염증성 어깨통증 환자에게 얼음마찰(ice massage)을 적용할 때 가장 적절한 시간은?",
+    options: [
+      "1~2초",
+      "30초",
+      "3~5분",
+      "20~30분",
+      "1시간"
+    ],
+    answer: 3,
+    explanation:
+      "ice massage는 일반적으로 3~5분이 적정 시간.",
+    keywords: ["Cryotherapy", "ice massage"]
+  },
+  {
+    question: "온열치료 시 금기 상황으로 가장 옳은 것은?",
+    options: [
+      "근긴장 증가",
+      "만성 요통",
+      "국소 혈류감소 또는 감각소실",
+      "좌식 생활",
+      "비특이 만성 통증"
+    ],
+    answer: 3,
+    explanation:
+      "혈류 감소·감각소실 부위는 화상 위험 때문에 금기이다.",
+    keywords: ["열치료", "금기"]
+  },
+  {
+    question: "초음파 cavitation 현상이 ‘유해’하게 나타나는 경우는?",
+    options: [
+      "stable cavitation",
+      "unstable cavitation",
+      "pulsed mode",
+      "저강도 1MHz 적용",
+      "연골 부위"
+    ],
+    answer: 2,
+    explanation:
+      "unstable cavitation은 조직 손상을 유발할 수 있어 위험하다.",
+    keywords: ["초음파", "cavitation"]
+  },
+  {
+    question: "전기자극으로 근피로(fatigue)를 유발해야 하는 재활 목적은?",
+    options: [
+      "근력 증가",
+      "경직 감소",
+      "지구력 증가",
+      "근비대 자극",
+      "고유감각 증가"
+    ],
+    answer: 2,
+    explanation:
+      "스파스티시티(경직) 감소 목적에서는 ‘반복적 피로 유발’이 효과적이다.",
+    keywords: ["NMES", "경직", "fatigue"]
+  },
+  {
+    question: "역전위(reverse polarity) 선택이 필요한 치료상황은?",
+    options: [
+      "급성근통",
+      "근육 강화",
+      "창상치유 초기(음극치유)",
+      "지연성 근육통",
+      "치유 후기 콜라겐 재배열"
+    ],
+    answer: 3,
+    explanation:
+      "창상 초기에는 음극이 세균 억제 및 세포 유입에 효과적이다.",
+    keywords: ["창상치유", "극성"]
+  },
+  {
+    question: "분당 3,000rpm 이상의 VMS(Vibration massage) 적용 효과로 가장 근거가 높은 것은?",
+    options: [
+      "골밀도 증가",
+      "근방추 민감성 증가로 근긴장 감소",
+      "혈류 증가 및 통증 감소",
+      "심부 가열",
+      "콜라겐 배열 최적화"
+    ],
+    answer: 3,
+    explanation:
+      "VMS는 혈류 증가·근이완·통증 감소에 근거가 가장 확실하다.",
+    keywords: ["진동치료", "VMS"]
+  },
+  {
+    question: "TENS 전극을 motor point에 배치하면 어느 효과가 증가되는가?",
+    options: [
+      "감각신경 선택성",
+      "근수축과 근활성도",
+      "피부저항 증가",
+      "통증 역치 감소",
+      "방사통 증가"
+    ],
+    answer: 2,
+    explanation:
+      "motor point는 최소전류로 최대 근수축을 일으키는 지점.",
+    keywords: ["motor point", "전극배치"]
+  },
+  {
+    question: "온열치료 적용 시 가장 먼저 발생하는 생리 반응은?",
+    options: [
+      "혈관수축",
+      "콜라겐 경직 증가",
+      "근방추 흥분성 증가",
+      "혈관 확장",
+      "신경전도속도 감소"
+    ],
+    answer: 4,
+    explanation:
+      "온열 → 혈관확장 → 혈류 증가가 가장 빠르게 일어난다.",
+    keywords: ["온열", "혈류"]
+  },
+  {
+    question: "레이저 치료 금기 사항으로 가장 적절한 것은?",
+    options: [
+      "요통",
+      "근긴장 증가",
+      "임신부 복부·골반부照射",
+      "슬개건염",
+      "만성 통증"
+    ],
+    answer: 3,
+    explanation:
+      "임신부 복부/골반은 레이저·심부열 모두 절대 금기이다.",
+    keywords: ["레이저", "금기"]
+  },
+  {
+    question: "간섭전류 IFC에서 ‘beat frequency’를 조절하면 치료 목표가 달라진다. 통증 억제를 위한 적절한 beat 범위는?",
+    options: [
+      "1–5Hz",
+      "10–20Hz",
+      "50–100Hz",
+      "200Hz 이상",
+      "0.5Hz 미만"
+    ],
+    answer: 3,
+    explanation:
+      "IFC pain modulation은 일반적으로 50–100Hz 범위.",
+    keywords: ["IFC", "beat frequency"]
+  },
+ {
+    question:
+      "좌측 중풍으로 우측 반신마비가 있는 환자가 초기 보행훈련 중이다. 우측 스윙이 짧고, 발이 바닥에 끌리는 패턴이 나타난다. 가장 우선적으로 해결해야 할 문제는?",
+    options: [
+      "우측 고관절 폄근 약화",
+      "우측 발목 배측굴곡근(전경골근) 약화",
+      "좌측 둔근 약화",
+      "햄스트링 단축",
+      "과도한 요추전만"
+    ],
+    answer: 2,
+    explanation:
+      "발이 끌리는 보행 패턴은 대부분 배측굴곡 부족(foot drop) 때문이다.",
+    keywords: ["보행", "foot drop", "중풍"]
+  },
+  {
+    question:
+      "뇌성마비 아동이 발목 내반과 종아리근 경직으로 보행 시 발끝 착지를 한다. 가장 적절한 중재는?",
+    options: [
+      "장딴지근 강화운동",
+      "발목 폄근 스트레칭",
+      "AFO(발목-발 보조기)를 통한 발목 중립 유지",
+      "고유수용성 촉진으로 발목 굽힘 촉진",
+      "체간 안정화 운동"
+    ],
+    answer: 3,
+    explanation:
+      "발끝 착지 패턴은 PF 과활동·경직 → AFO로 중립 유지가 효과적.",
+    keywords: ["CP", "발끝보행", "AFO"]
+  },
+  {
+    question:
+      "파킨슨병 환자가 작은 보폭, 전경부 중심 이동, 보행 중 갑자기 멈추는 freezing을 보인다. 가장 효과적인 전략은?",
+    options: [
+      "상지 보조 없이 빠른 보행 유도",
+      "시각 단서(바닥 스트라이프) 제공",
+      "고관절 폄근 근력 강화",
+      "지구력 훈련 증가",
+      "지연성 고유감각 자극 제공"
+    ],
+    answer: 2,
+    explanation:
+      "파킨슨 freezing → 시각·청각 cueing이 가장 효과적이다.",
+    keywords: ["파킨슨", "freezing", "시각단서"]
+  },
+  {
+    question:
+      "우측 소뇌 병변 환자가 보행 중 좌우로 흔들리고, 발바닥이 넓게 벌어지며, 비틀거림이 심하다. 가장 적절한 중재는?",
+    options: [
+      "속도 증가 보행",
+      "협응 훈련(heel-to-shin 등)",
+      "단순 근력 강화",
+      "발목 고정 보조기 적용",
+      "스텝 길이 제한"
+    ],
+    answer: 2,
+    explanation:
+      "소뇌 병변 → 균형·협응 훈련이 핵심.",
+    keywords: ["소뇌", "협응", "ataxia"]
+  },
+  {
+    question:
+      "편마비 환자가 초기 기립 훈련에서 체중지지 비대칭(건측에 80% 이상)이 나타난다. 즉각적 교정 전략은?",
+    options: [
+      "건측 보조기 적용",
+      "거울 피드백을 통한 좌우 체중지지 재훈련",
+      "스텝 길이 단축",
+      "힙 키커로 고관절 굽힘 유도",
+      "체간 회전운동 증가"
+    ],
+    answer: 2,
+    explanation:
+      "편마비 중재의 핵심: 시각 피드백을 통한 weight shift 훈련.",
+    keywords: ["편마비", "체중지지", "거울훈련"]
+  },
+  {
+    question:
+      "균형장애가 있는 노인이 협응은 정상이나 발목전략이 잘 나오지 않고, 작은 외란에도 쉽게 무너진다. 가장 필요한 훈련은?",
+    options: [
+      "고관절 전략 훈련",
+      "발목 전략 훈련(ankle strategy training)",
+      "시각박탈 후 균형훈련",
+      "지구력 운동",
+      "빠른 반응속도 훈련"
+    ],
+    answer: 2,
+    explanation:
+      "초기 균형훈련 기본: 발목 전략 회복이다.",
+    keywords: ["균형전략", "ankle strategy"]
+  },
+  {
+    question:
+      "중풍 환자가 계단 오르기에서 '건측 먼저 → 마비측 따라가기' 패턴을 사용한다. 이는 어떤 원리에 기반하는가?",
+    options: [
+      "강한 다리가 항상 먼저 움직여야 한다",
+      "마비측 무릎 굽힘 제한 방지",
+      "체간 안정성 향상",
+      "가장 안전한 체중지지 방향 유지",
+      "고유감각 입력 증가 목적"
+    ],
+    answer: 4,
+    explanation:
+      "계단 오르기: 건측으로 체중지지 → 안전성↑.",
+    keywords: ["중풍", "계단", "보행훈련"]
+  },
+  {
+    question:
+      "발목 배측굴곡 근력이 매우 약한 환자에게 보행훈련 중 toe clearance를 확보하려면?",
+    options: [
+      "발바닥굽힘근 강화",
+      "고관절 굽힘을 과도하게 유도",
+      "AFO 적용",
+      "스텝 길이 감소",
+      "속도 증가"
+    ],
+    answer: 3,
+    explanation:
+      "foot drop 해결: AFO가 가장 기본적 해결책.",
+    keywords: ["AFO", "toe clearance"]
+  },
+  {
+    question:
+      "뇌졸중 환자가 보행 시 마비측 무릎이 과신전(genu recurvatum)된다. 가장 가능성이 높은 원인은?",
+    options: [
+      "햄스트링 경직",
+      "대퇴사두근 약화",
+      "발목의 발바닥굽힘 경직",
+      "고관절 굽힘 구축",
+      "고관절 외전근 약화"
+    ],
+    answer: 3,
+    explanation:
+      "PF spasticity → 경골이 앞으로 가지 못함 → 무릎 과신전 발생.",
+    keywords: ["genu recurvatum", "PF spasticity"]
+  },
+  {
+    question:
+      "우측 편마비 환자에게 스텝 길이가 비대칭(건측 스텝이 더 짧음)하다. 가장 우선적인 원인은?",
+    options: [
+      "우측 중둔근 약화",
+      "마비측 체중지지 시간 감소",
+      "척추전만 증가",
+      "발목 구축",
+      "고관절 신전 제한"
+    ],
+    answer: 2,
+    explanation:
+      "마비측에 오래 체중을 싣지 못하면 반대측 스텝 길이가 짧아진다.",
+    keywords: ["보행비대칭", "stance time"]
+  },
+  {
+    question:
+      "전정기능저하 환자가 보행 시 머리 움직임에 따라 균형을 잃는다. 가장 적절한 중재는?",
+    options: [
+      "빠른 전정 적응훈련(VOR adaptation)",
+      "시각 입력 완전 제거",
+      "체간 근력운동",
+      "지구력 운동",
+      "보행 속도 감소"
+    ],
+    answer: 1,
+    explanation:
+      "전정재활 핵심: VOR adaptation 훈련.",
+    keywords: ["전정재활", "VOR"]
+  },
+  {
+    question:
+      "편마비 환자가 보행 중 과도한 회전성과 circumduction을 보인다. 가장 흔한 원인은?",
+    options: [
+      "무릎 굽힘 부족",
+      "고관절 외전근 과활동",
+      "발목 배측굴곡 과다",
+      "복근 약화",
+      "척추전만 증가"
+    ],
+    answer: 1,
+    explanation:
+      "swing 시 무릎 굽힘 부족 → 다리 길어짐 → circumduction.",
+    keywords: ["circumduction", "swing phase"]
+  },
+  {
+    question:
+      "균형 능력 향상을 위해 불안정 지면 훈련을 시작하려고 한다. 시행 전 가장 중요한 조건은?",
+    options: [
+      "근력 3-/5 이상",
+      "고관절 외회전 가동성 확보",
+      "정적인 서기 균형 확보",
+      "보행 속도 정상화",
+      "심폐지구력 80% 수준 확보"
+    ],
+    answer: 3,
+    explanation:
+      "동적 균형훈련 전 prerequisite: 정적 서기 균형.",
+    keywords: ["동적균형", "정적균형"]
+  },
+  {
+    question:
+      "좌측 편마비 환자에게 체중이동 훈련을 진행 중이다. 마비측으로 이동할 때 체간이 과도하게 기울어진다. 즉시 적용할 피드백은?",
+    options: [
+      "체간을 더 많이 기울이도록 지시",
+      "거울을 통한 정렬 피드백",
+      "스텝 길이 증가",
+      "고관절 굴곡 강화",
+      "발뒤꿈치 착지 훈련"
+    ],
+    answer: 2,
+    explanation:
+      "체중이동 문제 해결: 거울 피드백이 가장 즉시 효과적.",
+    keywords: ["체중이동", "피드백"]
+  },
+  {
+    question:
+      "보행 시 Trendelenburg 패턴이 나타나는 환자의 1차 목표는?",
+    options: [
+      "햄스트링 강화",
+      "중둔근 강화",
+      "발목 안정화",
+      "발바닥감각 증가",
+      "척추 회전 증가"
+    ],
+    answer: 2,
+    explanation:
+      "Trendelenburg → 중둔근 기능 저하가 핵심.",
+    keywords: ["Trendelenburg", "중둔근"]
+  },
+  {
+    question:
+      "파킨슨 환자가 보행 리듬이 불규칙하고 보행 속도 유지가 어렵다. 첫 번째 중재 선택은?",
+    options: [
+      "언어·호흡 피드백",
+      "청각 리듬 cueing(메트로놈)",
+      "빠른 속도 보행",
+      "탄력 밴드 저항 보행",
+      "지면 고유수용성 자극"
+    ],
+    answer: 2,
+    explanation:
+      "파킨슨 보행에서 가장 강력한 중재: rhythmic auditory cueing.",
+    keywords: ["파킨슨", "RAC"]
+  },
+  {
+    question:
+      "스텝 길이 균형은 정상인데 보행 속도만 지나치게 느린 환자에게 필요한 훈련은?",
+    options: [
+      "시각 분리 훈련",
+      "고관절 외전근 강화",
+      "보행 속도 증가 지시 + 외부 리듬 cue",
+      "균형전략 훈련",
+      "고관절 신전 스트레칭"
+    ],
+    answer: 3,
+    explanation:
+      "speed modulation 문제 → 외부 cue + 속도 지시가 가장 효과적.",
+    keywords: ["보행속도", "외부단서"]
+  },
+  {
+    question:
+      "보행 시 toe-out이 과도한 환자에게 가장 우선적으로 확인해야 할 요소는?",
+    options: [
+      "대둔근 약화",
+      "고관절 외회전 구축",
+      "발목 배측굴곡 과다",
+      "발바닥감각 저하",
+      "요추신전 제한"
+    ],
+    answer: 2,
+    explanation:
+      "toe-out 과다 → 고관절 외회전 구축이 흔한 원인.",
+    keywords: ["toe-out", "고관절 구축"]
+  },
+  {
+    question:
+      "보행 시 마비측 다리의 초기 접지에서 발뒤꿈치가 닿지 않고 발바닥 전체가 동시에 닿는다. 가장 타당한 원인은?",
+    options: [
+      "고관절 굽힘 약화",
+      "발바닥굽힘 구축",
+      "대퇴사두근 약화",
+      "체간전굴 증가",
+      "감각저하"
+    ],
+    answer: 2,
+    explanation:
+      "heel strike 소실 → PF contracture 또는 spasticity.",
+    keywords: ["heel strike", "PF 구축"]
+  },
+{
+    question:
+      "심근경색 후 2주가 지난 환자가 6분 보행검사에서 숨참을 호소한다. 심폐 지구력 향상을 위한 유산소 운동 강도로 가장 적절한 것은? (안전하다고 가정)",
+    options: [
+      "최대심박수(HRmax)의 30% 미만",
+      "HRmax의 40~60% 수준의 중등도 강도",
+      "HRmax의 90~100% 고강도",
+      "안정을 유지할 정도의 강도, 심박수 변화 없음",
+      "자각적 운동강도(RPE) 17~19 수준"
+    ],
+    answer: 2,
+    explanation:
+      "심혈관 재활 초·중기 유산소 운동은 보통 HRmax 40~60% 또는 RPE 11~13(다소 힘듦)이 권장된다.",
+    keywords: ["심폐지구력", "유산소운동", "HRmax"]
+  },
+  {
+    question:
+      "심폐지구력 운동을 Karvonen 공식을 이용해 강도를 설정하려 한다. 목표 심박수(THR)를 구하는 올바른 식은?",
+    options: [
+      "THR = HRmax × 강도",
+      "THR = (HRmax − 안정시 HR) × 강도 + 안정시 HR",
+      "THR = (안정시 HR − HRmax) × 강도",
+      "THR = 안정시 HR × 강도",
+      "THR = HRmax − 안정시 HR"
+    ],
+    answer: 2,
+    explanation:
+      "Karvonen 공식: 목표심박수 = (HRmax − HRrest) × 운동강도 + HRrest.",
+    keywords: ["Karvonen", "목표심박수", "THR"]
+  },
+  {
+    question:
+      "무릎 인공관절 치환술(TKA) 2주차 환자에게 허용된 범위 내에서 관절가동술을 적용하고자 한다. 가장 적절한 목표는?",
+    options: [
+      "급성기 부종 감소와 통증 조절",
+      "최대 가동범위 확보를 위한 고강도 굴곡 강제신장",
+      "관절가동 없이 등척성 운동만 시행",
+      "고속 반복 스쿼트 훈련",
+      "무릎 완전 굴곡 135° 즉시 회복"
+    ],
+    answer: 1,
+    explanation:
+      "수술 초기에는 통증·부종 조절, 안전한 범위의 점진적 ROM 확보가 핵심이다.",
+    keywords: ["TKA", "초기중재", "관절가동술"]
+  },
+  {
+    question:
+      "Maitland 관절가동술에서 Grade III 가동술의 목적을 가장 잘 설명한 것은?",
+    options: [
+      "통증 감소를 위한 작은 범위의 진폭 운동",
+      "관절가동범위 증가를 위한 큰 범위의 진폭 운동",
+      "관절의 조정(coordination) 훈련",
+      "관절 불안정성을 검사하기 위한 스트레스 테스트",
+      "근피로를 유발해 경직을 줄이기 위함"
+    ],
+    answer: 2,
+    explanation:
+      "Grade III는 제한된 가동범위 끝부분에서 큰 진폭으로 시행하여 ROM 증가를 목표로 한다.",
+    keywords: ["Maitland", "Grade III", "관절가동술"]
+  },
+  {
+    question:
+      "발목 염좌 후 발목의 관절가동술을 시행한다. 전방 활주(anterior glide)를 시행하는 주요 목적은?",
+    options: [
+      "발등굽힘 증가",
+      "발바닥굽힘 증가",
+      "안쪽번짐 증가",
+      "가쪽번짐 증가",
+      "압박력 감소"
+    ],
+    answer: 2,
+    explanation:
+      "거목관절에서 거골의 전방 활주는 발바닥굽힘 증가에 도움이 된다. (후방 활주는 발등굽힘).",
+    keywords: ["발목관절", "anterior glide", "발바닥굽힘"]
+  },
+  {
+    question:
+      "근막통증증후군(MPS) 환자의 방아쇠점(trigger point)에 적용하는 중재로 가장 직접적인 것은?",
+    options: [
+      "장시간 저강도 스트레칭만 시행",
+      "지속적 압박(ischaemic compression)과 이후 신장",
+      "강한 플라이오메트릭 운동",
+      "온열 없이 냉요법만 시행",
+      "고속 관절 조작술(스러스트 테크닉)"
+    ],
+    answer: 2,
+    explanation:
+      "MPS의 trigger point 치료: 국소 압박 후 스트레칭이 대표적이다.",
+    keywords: ["근막통증", "trigger point", "압박"]
+  },
+  {
+    question:
+      "좌측 편마비 환자가 기립 시 발판을 통해 마비측 발바닥 촉각과 압각을 강하게 자극해 준다. 이 중재의 주요 목적은?",
+    options: [
+      "근력 즉각 증가",
+      "근육 길이 정상화",
+      "고유수용성 감각 입력 증가를 통한 체중지지 촉진",
+      "통증 역치 감소",
+      "체간 굴곡 패턴 유도"
+    ],
+    answer: 3,
+    explanation:
+      "발바닥 감각 입력은 마비측 weight bearing 촉진에 중요한 고유수용성 자극이다.",
+    keywords: ["편마비", "고유수용성", "체중지지"]
+  },
+  {
+    question:
+      "어깨충돌증후군 환자에게 '견갑골 안정화 운동'을 교육할 때, 가장 중요한 목표는?",
+    options: [
+      "삼각근 근력만 선택적으로 강화",
+      "견갑골 상방회전과 후방경사 조절",
+      "흉추 굴곡 유지",
+      "견갑골 상승 근육만 강화",
+      "견갑골 내전 완전 제한"
+    ],
+    answer: 2,
+    explanation:
+      "견갑골 상방회전·후방경사 조절은 견봉하 공간 확보에 중요하다.",
+    keywords: ["견갑골 안정화", "충돌증후군"]
+  },
+  {
+    question:
+      "허리 통증 환자에게 '맥켄지 신전운동(McKenzie extension)'이 가장 적절한 경우는?",
+    options: [
+      "허리 굽힘 시 통증 감소, 폄 시 통증 증가",
+      "허리 폄 시 통증 감소, 굽힘 시 통증 증가",
+      "모든 방향에서 동일한 통증",
+      "하지 방사통이 없는 단순 요통",
+      "척추 압박골절 직후"
+    ],
+    answer: 2,
+    explanation:
+      "신전 선호(extension preference) 패턴에서 맥켄지 신전이 효과적이다.",
+    keywords: ["맥켄지", "extension preference"]
+  },
+  {
+    question:
+      "슬개대퇴통증증후군 환자에게 테이핑을 시행할 때 가장 대표적인 목적은?",
+    options: [
+      "슬개골을 가쪽으로 더 당겨 외측면 접촉 증가",
+      "슬개골을 안쪽으로 당겨 추적 패턴 조정",
+      "슬개골 움직임을 완전히 고정",
+      "슬개골 아래 지방체 압박 증가",
+      "무릎 완전 굴곡을 유도"
+    ],
+    answer: 2,
+    explanation:
+      "McConnell taping 등은 슬개골의 정렬·추적을 안쪽 방향으로 조정해 통증을 줄이는 것이 대표 목표.",
+    keywords: ["슬개대퇴통증", "테이핑"]
+  },
+  {
+    question:
+      "골다공증이 있는 고령 환자의 저항운동 프로그램을 설계할 때 가장 중요한 원칙은?",
+    options: [
+      "비체중부하 운동만 허용",
+      "고속·고충격 점프 운동 우선",
+      "체중부하 + 적절한 저항을 이용한 점진적 과부하",
+      "척추 굴곡을 반복적으로 강조",
+      "통증이 없으면 최대하중으로 즉시 진행"
+    ],
+    answer: 3,
+    explanation:
+      "골다공증에는 안전한 범위 내 체중부하·저항운동이 골밀도 유지·증가에 중요하다.",
+    keywords: ["골다공증", "저항운동", "체중부하"]
+  },
+  {
+    question:
+      "경직(spasticity)이 심한 뇌성마비 아동에게 '느린 리듬성 움직임(rhythmic rotation)'을 적용하는 주 목적은?",
+    options: [
+      "근력 증가",
+      "고유수용성 촉진을 통한 근긴장 증가",
+      "근방추 흥분성 감소를 통한 근긴장 억제",
+      "관절 불안정성 검사",
+      "심폐지구력 향상"
+    ],
+    answer: 3,
+    explanation:
+      "느린 리듬성 회전은 근방추 흥분성을 낮추어 경직을 감소시키는 데 사용된다.",
+    keywords: ["경직", "rhythmic rotation"]
+  },
+  {
+    question:
+      "척수손상 환자에게 '기립훈련(tilt table)'을 적용하는 주된 생리적 효과는?",
+    options: [
+      "심부건반사 증가",
+      "정맥 환류와 기립성 저혈압에 대한 적응 촉진",
+      "척수반사 활동 감소",
+      "근위축 촉진",
+      "폐활량 감소"
+    ],
+    answer: 2,
+    explanation:
+      "기립훈련은 심혈관계의 기립자세 적응(혈압 유지, 정맥환류)을 돕는다.",
+    keywords: ["척수손상", "기립훈련", "기립성저혈압"]
+  },
+  {
+    question:
+      "만성 COPD 환자에게 호흡재훈련을 시행할 때, 오므린입술호흡(pursed-lip breathing)의 주된 효과는?",
+    options: [
+      "호기 시간 감소",
+      "기도 내 압력 증가를 통한 기도 허탈 방지",
+      "흡기량 감소",
+      "호흡수 증가",
+      "횡격막 움직임 억제"
+    ],
+    answer: 2,
+    explanation:
+      "pursed-lip breathing은 호기 시 기도내 양압을 유지해 허탈을 방지하고 가스교환을 개선한다.",
+    keywords: ["COPD", "pursed-lip breathing"]
+  },
+  {
+    question:
+      "편마비 환자에서 'Brunnstrom 3단계(시너지 우세·과다 반응기)'의 상지 중재로 가장 적절한 것은?",
+    options: [
+      "능동 분리운동 훈련",
+      "시너지 패턴을 이용한 근활성 촉진",
+      "고속 기능적 과제훈련",
+      "완전 수동운동만 시행",
+      "탄성밴드로 저항 증가"
+    ],
+    answer: 2,
+    explanation:
+      "3단계에서는 시너지를 적절히 활용해 근활성을 끌어내되, 점차 선택적 운동으로 이행하도록 돕는다.",
+    keywords: ["Brunnstrom", "3단계", "시너지"]
+  },
+  {
+    question:
+      "편마비 환자의 어깨 아탈구 예방을 위한 가장 기본적인 중재는?",
+    options: [
+      "견관절 견인(traction) 반복",
+      "슬링으로 상지를 지속적으로 매달기",
+      "견갑골 정렬 유지와 회전근개·삼각근 활성화",
+      "상지에 무거운 중량 부착",
+      "어깨관절 완전 운동 제한"
+    ],
+    answer: 3,
+    explanation:
+      "어깨 아탈구 예방: 견갑골 정렬 + 회전근개·삼각근 활성화, 적절한 보조기 사용이 중요.",
+    keywords: ["어깨아탈구", "편마비"]
+  },
+  {
+    question:
+      "수중운동치료(hydrotherapy)의 장점 중 '부력'의 효과로 가장 적절한 것은?",
+    options: [
+      "관절 압박 증가",
+      "체중부하 감소로 관절 스트레스 감소",
+      "심박수 증가",
+      "지구력 감소",
+      "중력 효과 증가"
+    ],
+    answer: 2,
+    explanation:
+      "부력은 체중부하를 줄여 관절통이 있는 환자에게 유리하다.",
+    keywords: ["수중운동", "부력", "체중부하"]
+  },
+  {
+    question:
+      "고관절 인공관절 치환술 후(Bipolar hemiarthroplasty) '후방 접근법'으로 수술한 환자에게 반드시 피해야 할 동작 조합은?",
+    options: [
+      "고관절 굴곡, 내회전, 모음",
+      "고관절 굴곡, 외회전, 벌림",
+      "고관절 폄, 내회전, 벌림",
+      "고관절 폄, 외회전, 모음",
+      "고관절 중립자세, 모음"
+    ],
+    answer: 1,
+    explanation:
+      "후방 접근술 후 탈구 위험 자세: 굴곡 + 내회전 + 모음.",
+    keywords: ["THA", "후방접근", "탈구주의"]
+  },
+  {
+    question:
+      "보행보조도구 선택 시 '네발지팡이(quadripod cane)'를 우선 고려해야 하는 상황은?",
+    options: [
+      "균형 능력이 매우 좋고 단지 속도만 향상시키고자 할 때",
+      "한 손을 사용하지 못하는 경우",
+      "균형 저하가 있고 더 큰 기저면이 필요한 경우",
+      "속도 향상이 최우선 목표인 경우",
+      "완전 비체중부하가 필요한 경우"
+    ],
+    answer: 3,
+    explanation:
+      "네발지팡이는 기저면이 넓어 균형저하 환자에게 유리하다.",
+    keywords: ["보행보조도구", "네발지팡이", "균형"]
+  }
+];
+
+
+
+    // 🔹 여기서 id, category 자동 부여
+    const questionBank = rawQuestions.map((q, idx) => ({
+      id: idx + 1,
+      category: DEFAULT_CATEGORY,
+      ...q
+    }));
+
+    // ===== 상태 관리 =====
+    let mode = "quiz"; // "quiz" or "recall"
+    let currentIndex = 0;
+    let filteredQuestions = [...questionBank];
+    let score = 0;
+    let correctCount = 0;
+    let answeredCount = 0;
+    let combo = 0;
+    let bestCombo = 0;
+    let wrongNote = [];
+
+    const categorySelect = document.getElementById("categorySelect");
+    const categoryChip = document.getElementById("categoryChip");
+    const questionTextEl = document.getElementById("questionText");
+    const optionsListEl = document.getElementById("optionsList");
+    const qIndexEl = document.getElementById("qIndex");
+    const feedbackEl = document.getElementById("feedback");
+    const checkBtn = document.getElementById("checkBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const statProgressEl = document.getElementById("statProgress");
+    const statCountEl = document.getElementById("statCount");
+    const statAccuracyEl = document.getElementById("statAccuracy");
+    const statScoreEl = document.getElementById("statScore");
+    const statComboEl = document.getElementById("statCombo");
+    const statBestComboEl = document.getElementById("statBestCombo");
+    const wrongListEl = document.getElementById("wrongList");
+    const modeQuizBtn = document.getElementById("modeQuiz");
+    const modeRecallBtn = document.getElementById("modeRecall");
+    const recallRow = document.getElementById("recallRow");
+    const recallInput = document.getElementById("recallInput");
+    const recallCheckBtn = document.getElementById("recallCheckBtn");
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    function resetStats() {
+      score = 0;
+      correctCount = 0;
+      answeredCount = 0;
+      combo = 0;
+      bestCombo = 0;
+      wrongNote = [];
+      updateStats();
+      renderWrongList();
+    }
+
+    // 🔹 카테고리는 이제 국시박살 난이도(상)물리 하나라서 아주 단순화
+    function applyFilter() {
+      filteredQuestions = [...questionBank];
+      categoryChip.textContent = DEFAULT_CATEGORY;
+      shuffleArray(filteredQuestions);
+      currentIndex = 0;
+      resetStats();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if (filteredQuestions.length === 0) {
+        questionTextEl.textContent =
+          "해당 파트에 등록된 문제가 없습니다. questionBank에 문제를 추가해 주세요.";
+        optionsListEl.innerHTML = "";
+        qIndexEl.textContent = "문제 0 / 0";
+        feedbackEl.textContent = "";
+        checkBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+      checkBtn.disabled = false;
+      const q = filteredQuestions[currentIndex];
+      qIndexEl.textContent = `문제 ${currentIndex + 1} / ${filteredQuestions.length}`;
+      questionTextEl.textContent = q.question;
+      feedbackEl.textContent = "";
+      feedbackEl.className = "";
+      nextBtn.disabled = true;
+      optionsListEl.innerHTML = "";
+
+      if (mode === "quiz") {
+        optionsListEl.style.display = "flex";
+        recallRow.style.display = "none";
+        q.options.forEach((opt, idx) => {
+          const li = document.createElement("li");
+          li.className = "option-item";
+          li.dataset.index = idx + 1;
+          li.innerHTML = `
+            <span class="option-label">${idx + 1}.</span>
+            <div class="option-text">
+              <label>
+                <input type="radio" name="option" value="${idx + 1}" />
+                ${opt}
+              </label>
+            </div>
+          `;
+          li.addEventListener("click", () => {
+            const radio = li.querySelector("input[type=radio]");
+            radio.checked = true;
+          });
+          optionsListEl.appendChild(li);
+        });
+      } else {
+        // 암기모드
+        optionsListEl.style.display = "none";
+        recallRow.style.display = "flex";
+        recallInput.value = "";
+      }
+    }
+
+    function getSelectedOption() {
+      const radios = document.querySelectorAll("input[name='option']");
+      for (const r of radios) {
+        if (r.checked) return parseInt(r.value, 10);
+      }
+      return null;
+    }
+
+    function markOptions(correctIdx, chosenIdx) {
+      const items = optionsListEl.querySelectorAll(".option-item");
+      items.forEach((item) => {
+        const idx = parseInt(item.dataset.index, 10);
+        item.classList.remove("correct", "wrong");
+        if (idx === correctIdx) {
+          item.classList.add("correct");
+        }
+        if (chosenIdx && idx === chosenIdx && chosenIdx !== correctIdx) {
+          item.classList.add("wrong");
+        }
+      });
+    }
+
+    function addWrongNote(question, chosen) {
+      if (wrongNote.find((w) => w.id === question.id)) return;
+      wrongNote.push({
+        id: question.id,
+        category: question.category,
+        question: question.question,
+        correct: question.options ? question.options[question.answer - 1] : "",
+        explanation: question.explanation || "",
+        chosen
+      });
+      renderWrongList();
+    }
+
+    function renderWrongList() {
+      wrongListEl.innerHTML = "";
+      if (wrongNote.length === 0) {
+        wrongListEl.innerHTML =
+          '<div class="mini" style="margin-top:4px;">오답이 아직 없습니다. 틀린 문제들이 여기 쌓입니다.</div>';
+        return;
+      }
+      wrongNote.forEach((w, idx) => {
+        const div = document.createElement("div");
+        div.className = "wrong-item";
+        div.innerHTML = `
+          <div class="mini">#${idx + 1} · ${w.category}</div>
+          <div><strong>Q.</strong> ${w.question}</div>
+          <div><strong>정답:</strong> ${w.correct}</div>
+          <div class="mini"><strong>해설:</strong> ${w.explanation}</div>
+        `;
+        wrongListEl.appendChild(div);
+      });
+    }
+
+    function updateStats() {
+      const total = filteredQuestions.length || 1;
+      const progress = Math.round((currentIndex / total) * 100);
+      statProgressEl.textContent = `${progress}%`;
+      statCountEl.textContent = `${currentIndex} / ${total}문제`;
+      const accuracy =
+        answeredCount === 0
+          ? 0
+          : Math.round((correctCount / answeredCount) * 100);
+      statAccuracyEl.textContent = `${accuracy}%`;
+      statScoreEl.textContent = `${score}점`;
+      statComboEl.textContent = combo.toString();
+      statBestComboEl.textContent = `최고 ${bestCombo}연속`;
+    }
+
+    function checkQuizAnswer() {
+      const q = filteredQuestions[currentIndex];
+      const selected = getSelectedOption();
+      if (!selected) {
+        feedbackEl.textContent = "보기를 선택해줘!";
+        feedbackEl.className = "wrong";
+        return;
+      }
+      const isCorrect = selected === q.answer;
+      answeredCount++;
+      if (isCorrect) {
+        feedbackEl.textContent = "정답! 👍";
+        feedbackEl.className = "correct";
+        correctCount++;
+        combo++;
+        score += 5;
+        if (combo > bestCombo) bestCombo = combo;
+      } else {
+        feedbackEl.textContent = `오답 😢 정답은 ${q.answer}번: ${q.options[q.answer - 1]}`;
+        feedbackEl.className = "wrong";
+        score = Math.max(0, score - 1);
+        addWrongNote(q, q.options[selected - 1]);
+        combo = 0;
+      }
+      markOptions(q.answer, selected);
+      nextBtn.disabled = false;
+      updateStats();
+    }
+
+    function normalize(text) {
+      return text.toString().trim().replace(/\s+/g, "").toLowerCase();
+    }
+
+    function checkRecallAnswer() {
+      const q = filteredQuestions[currentIndex];
+      const userInput = normalize(recallInput.value);
+      if (!userInput) {
+        feedbackEl.textContent = "키워드를 하나 이상 적어줘!";
+        feedbackEl.className = "wrong";
+        return;
+      }
+      let keyList = [];
+      if (q.keywords && q.keywords.length > 0) {
+        keyList = q.keywords;
+      } else if (q.options && q.options[q.answer - 1]) {
+        keyList = q.options[q.answer - 1]
+          .split(/[\s·,()]+/)
+          .filter((w) => w.length >= 2);
+      }
+      const hit = keyList.some((k) =>
+        userInput.includes(normalize(k))
+      );
+      answeredCount++;
+      if (hit) {
+        feedbackEl.textContent = "키워드 인정! 정답 처리 ✅";
+        feedbackEl.className = "correct";
+        correctCount++;
+        combo++;
+        score += 5;
+        if (combo > bestCombo) bestCombo = combo;
+      } else {
+        feedbackEl.textContent =
+          "핵심 키워드가 부족해… 해설 보고 다시 외우자 😢";
+        feedbackEl.className = "wrong";
+        addWrongNote(q, userInput);
+        combo = 0;
+        score = Math.max(0, score - 1);
+      }
+      updateStats();
+      nextBtn.disabled = false;
+    }
+
+    function gotoNext() {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        updateStats();
+      } else {
+        feedbackEl.textContent =
+          "모든 문제를 풀었어요! 🎉 문제를 더 추가하거나 다시 섞어서 복습해봐.";
+        feedbackEl.className = "correct";
+        nextBtn.disabled = true;
+      }
+    }
+
+    checkBtn.addEventListener("click", () => {
+      if (filteredQuestions.length === 0) {
+        feedbackEl.textContent =
+          "먼저 questionBank에 문제를 추가해야 합니다.";
+        feedbackEl.className = "wrong";
+        return;
+      }
+      if (mode === "quiz") {
+        checkQuizAnswer();
+      } else {
+        checkRecallAnswer();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      gotoNext();
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      applyFilter();
+    });
+
+    categorySelect.addEventListener("change", () => {
+      applyFilter();
+    });
+
+    modeQuizBtn.addEventListener("click", () => {
+      mode = "quiz";
+      modeQuizBtn.classList.add("active");
+      modeRecallBtn.classList.remove("active");
+      recallRow.style.display = "none";
+      optionsListEl.style.display = "flex";
+      renderQuestion();
+    });
+
+    modeRecallBtn.addEventListener("click", () => {
+      mode = "recall";
+      modeRecallBtn.classList.add("active");
+      modeQuizBtn.classList.remove("active");
+      renderQuestion();
+    });
+
+    recallCheckBtn.addEventListener("click", () => {
+      if (filteredQuestions.length === 0) {
+        feedbackEl.textContent =
+          "먼저 questionBank에 문제를 추가해야 합니다.";
+        feedbackEl.className = "wrong";
+        return;
+      }
+      checkRecallAnswer();
+    });
+
+    if (recallInput) {
+      recallInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          if (filteredQuestions.length === 0) {
+            feedbackEl.textContent =
+              "먼저 questionBank에 문제를 추가해야 합니다.";
+            feedbackEl.className = "wrong";
+            return;
+          }
+          checkRecallAnswer();
+        }
+      });
+    }
+
+    // 🔹 초기 로딩
+    applyFilter();
+    updateStats();
+    renderWrongList();
+  </script>
+</body>
+</html>
